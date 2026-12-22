@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "date": "2026-12-22",
+  "next_session": "2026-12-23",
+  "complete": true,
+  "pending": [],
+  "distinct": 0,
+  "overlaps": {},
+  "strategies": {
+    "rl": {
+      "key": "rl",
+      "name": "RL-Dragon+",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 4 板，近 3 日最高 4 板，跌停 23 家，连板晋级率 25.0%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高板 5 日均换手最低 1 只，不递补",
+      "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "g3": {
+      "key": "g3",
+      "name": "G3 单独运行",
+      "weight": "7.7%（半仓降波）",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "独立反包龙头，A 池优先不降 B，单票建议控仓 ≤8% 总资金",
+      "gap": "正常交易且开盘不封涨跌停",
+      "rank": "A 池优先不降 B，同池按前 20 日均额降序",
+      "limit": "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖，涨停顺延最多 5 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "v3": {
+      "key": "v3",
+      "name": "V3-Next+",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "沪深300 3956.55，MA20 为 4006.14",
+      "gap": "−2% 至 −0.5%（不含上界）",
+      "rank": "VWAP 乖离升序，保留前 10 名",
+      "limit": "每日最多 2 只（5 仓；T+2 收盘卖，涨停顺延最多 3 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "core": {
+      "key": "core",
+      "name": "Core-Rebound",
+      "weight": "15.5%",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "前 20 日均额 ≥5 亿，换手 <20%",
+      "gap": "−5% 至 +6%",
+      "rank": "前 20 日均额降序",
+      "limit": "每日最多 2 只（6 仓；T+2 收盘卖，涨停顺延最多 5 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "fb": {
+      "key": "fb",
+      "name": "FB-Next",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "中证1000 6132.67，MA20 为 6103.32",
+      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
+      "rank": "严格首板，C2 优先，同档按开盘缺口升序",
+      "limit": "按空余仓位，最多 6 仓（T+2 收盘卖，涨停顺延最多 5 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "b2": {
+      "key": "b2",
+      "name": "23-B2+",
+      "weight": "15.5%",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "复权首板 N1 去秒板（均价涨 <8.5%），60 日位 <20%，量比 1.2–3，只取 Top1",
+      "gap": "−5% 至 +2%",
+      "rank": "复权首板 N1 去秒板，按 B2 分降序只取 Top1",
+      "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "fore": {
+      "key": "fore",
+      "name": "FORE-CM2",
+      "weight": "15.0%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "触板 57 封板 30 炸板率 47.37%（昨 27.72%），≥3 元护栏",
+      "gap": "C −5% 至 −3%(扩−2%)；M2 −2% 至 −1%",
+      "rank": "C 优先于 M2，同档按成交额降序（M2 需同业同伴中位数 >0）",
+      "limit": "每日最多 2 只（T+2 收盘卖，涨停顺延最多 3 次；已剔除 W2）",
+      "candidates": [],
+      "missing": [],
+      "market": {
+        "touched": 57,
+        "sealed": 30,
+        "failed": 27,
+        "rate": 47.37,
+        "prev_rate": 27.72
+      },
+      "sealed_universe": {
+        "603069": {
+          "close": 13.37,
+          "close_cents": 1337,
+          "name": "海汽集团"
+        },
+        "603080": {
+          "close": 36.42,
+          "close_cents": 3642,
+          "name": "新疆火炬"
+        },
+        "603178": {
+          "close": 16.62,
+          "close_cents": 1662,
+          "name": "圣龙股份"
+        },
+        "603196": {
+          "close": 16.39,
+          "close_cents": 1639,
+          "name": "璞源材料"
+        },
+        "603293": {
+          "close": 33.96,
+          "close_cents": 3396,
+          "name": "埃泰克"
+        },
+        "603352": {
+          "close": 22.87,
+          "close_cents": 2287,
+          "name": "至信股份"
+        },
+        "603395": {
+          "close": 20.78,
+          "close_cents": 2078,
+          "name": "红四方"
+        },
+        "603677": {
+          "close": 15.4,
+          "close_cents": 1540,
+          "name": "奇精机械"
+        },
+        "603696": {
+          "close": 13.76,
+          "close_cents": 1376,
+          "name": "安记食品"
+        },
+        "603712": {
+          "close": 13.82,
+          "close_cents": 1382,
+          "name": "七一二"
+        },
+        "603719": {
+          "close": 10.13,
+          "close_cents": 1013,
+          "name": "良品铺子"
+        },
+        "603755": {
+          "close": 28.4,
+          "close_cents": 2840,
+          "name": "日辰股份"
+        },
+        "603777": {
+          "close": 14.51,
+          "close_cents": 1451,
+          "name": "来伊份"
+        },
+        "605118": {
+          "close": 29.29,
+          "close_cents": 2929,
+          "name": "力鼎光电"
+        },
+        "000525": {
+          "close": 6.06,
+          "close_cents": 606,
+          "name": "红太阳"
+        },
+        "000573": {
+          "close": 6.14,
+          "close_cents": 614,
+          "name": "粤宏远Ａ"
+        },
+        "000736": {
+          "close": 4.38,
+          "close_cents": 438,
+          "name": "中交发展"
+        },
+        "000795": {
+          "close": 9.17,
+          "close_cents": 917,
+          "name": "英洛华"
+        },
+        "000796": {
+          "close": 4.09,
+          "close_cents": 409,
+          "name": "凯撒旅业"
+        },
+        "000908": {
+          "close": 4.94,
+          "close_cents": 494,
+          "name": "石药景峰"
+        },
+        "000985": {
+          "close": 16.47,
+          "close_cents": 1647,
+          "name": "大庆华科"
+        },
+        "001325": {
+          "close": 39.45,
+          "close_cents": 3945,
+          "name": "元创股份"
+        },
+        "002101": {
+          "close": 8.01,
+          "close_cents": 801,
+          "name": "广东鸿图"
+        },
+        "002366": {
+          "close": 5.47,
+          "close_cents": 547,
+          "name": "融发核电"
+        },
+        "002406": {
+          "close": 7.11,
+          "close_cents": 711,
+          "name": "远东传动"
+        },
+        "002482": {
+          "close": 1.07,
+          "close_cents": 107,
+          "name": "广田集团"
+        },
+        "002642": {
+          "close": 12.93,
+          "close_cents": 1293,
+          "name": "荣联科技"
+        },
+        "002662": {
+          "close": 2.77,
+          "close_cents": 277,
+          "name": "峰璟股份"
+        },
+        "002918": {
+          "close": 9.12,
+          "close_cents": 912,
+          "name": "蒙娜丽莎"
+        },
+        "003026": {
+          "close": 29.02,
+          "close_cents": 2902,
+          "name": "中晶科技"
+        }
+      }
+    }
+  }
+}
