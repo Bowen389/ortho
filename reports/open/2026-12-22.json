@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "signal_date": "2026-12-21",
+  "date": "2026-12-22",
+  "checked": "2026-12-22T11:41:54+08:00",
+  "complete": true,
+  "triggered_engines": 2,
+  "distinct_triggers": 3,
+  "overlaps": {},
+  "strategies": {
+    "rl": {
+      "name": "RL-Dragon+",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "triggered": [],
+      "rows": []
+    },
+    "g3": {
+      "name": "G3 单独运行",
+      "weight": "7.7%（半仓降波）",
+      "status": "已触发",
+      "triggered": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "open": 7.58,
+          "gap_pct": 0.4,
+          "tier": "A",
+          "note": "A 池 · 3 分 · 前 20 日均额 7.74 亿"
+        }
+      ],
+      "rows": [
+        {
+          "code": "002212",
+          "name": "天融信",
+          "close": 7.55,
+          "low": 6.81,
+          "high": 8.3,
+          "open": 7.58,
+          "gap_pct": 0.4,
+          "tier": "A",
+          "sub_module": "",
+          "status": "★ 触发入选"
+        },
+        {
+          "code": "600571",
+          "name": "信雅达",
+          "close": 11.14,
+          "low": 10.04,
+          "high": 12.24,
+          "open": 11.2,
+          "gap_pct": 0.54,
+          "tier": "A",
+          "sub_module": "",
+          "status": "名额已满"
+        }
+      ]
+    },
+    "v3": {
+      "name": "V3-Next+",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "triggered": [],
+      "rows": []
+    },
+    "core": {
+      "name": "Core-Rebound",
+      "weight": "15.5%",
+      "status": "已触发",
+      "triggered": [
+        {
+          "code": "000066",
+          "name": "中国长城",
+          "open": 14.4,
+          "gap_pct": 4.58,
+          "tier": "",
+          "note": "均额 29.63 亿 · 换手 10.40%"
+        },
+        {
+          "code": "605488",
+          "name": "福莱新材",
+          "open": 57.0,
+          "gap_pct": 3.71,
+          "tier": "",
+          "note": "均额 21.43 亿 · 换手 15.08%"
+        }
+      ],
+      "rows": [
+        {
+          "code": "000066",
+          "name": "中国长城",
+          "close": 13.77,
+          "low": 13.09,
+          "high": 14.59,
+          "open": 14.4,
+          "gap_pct": 4.58,
+          "tier": "",
+          "sub_module": "",
+          "status": "★ 触发入选"
+        },
+        {
+          "code": "605488",
+          "name": "福莱新材",
+          "close": 54.96,
+          "low": 52.22,
+          "high": 58.25,
+          "open": 57.0,
+          "gap_pct": 3.71,
+          "tier": "",
+          "sub_module": "",
+          "status": "★ 触发入选"
+        },
+        {
+          "code": "002212",
+          "name": "天融信",
+          "close": 7.55,
+          "low": 7.18,
+          "high": 8.0,
+          "open": 7.58,
+          "gap_pct": 0.4,
+          "tier": "",
+          "sub_module": "",
+          "status": "名额已满"
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "close": 23.01,
+          "low": 21.86,
+          "high": 24.39,
+          "open": 24.0,
+          "gap_pct": 4.3,
+          "tier": "",
+          "sub_module": "",
+          "status": "名额已满"
+        },
+        {
+          "code": "003029",
+          "name": "吉大正元",
+          "close": 23.67,
+          "low": 22.49,
+          "high": 25.09,
+          "open": 26.04,
+          "gap_pct": 10.01,
+          "tier": "",
+          "sub_module": "",
+          "status": "开盘封涨跌停跳过"
+        }
+      ]
+    },
+    "fb": {
+      "name": "FB-Next",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "triggered": [],
+      "rows": []
+    },
+    "b2": {
+      "name": "23-B2+",
+      "weight": "15.5%",
+      "status": "未触发",
+      "triggered": [],
+      "rows": [
+        {
+          "code": "002317",
+          "name": "众生药业",
+          "close": 22.26,
+          "low": 21.15,
+          "high": 22.7,
+          "open": 23.76,
+          "gap_pct": 6.74,
+          "tier": "",
+          "sub_module": "",
+          "status": "区间外"
+        }
+      ]
+    },
+    "fore": {
+      "name": "FORE-CM2",
+      "weight": "15.0%",
+      "status": "未触发",
+      "triggered": [],
+      "rows": [
+        {
+          "code": "002491",
+          "name": "通鼎互联",
+          "close": 14.05,
+          "low": 13.35,
+          "high": 13.62,
+          "open": 14.05,
+          "gap_pct": 0.0,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "002317",
+          "name": "众生药业",
+          "close": 22.26,
+          "low": 21.15,
+          "high": 21.59,
+          "open": 23.76,
+          "gap_pct": 6.74,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "601595",
+          "name": "上海电影",
+          "close": 30.26,
+          "low": 28.75,
+          "high": 29.35,
+          "open": 30.8,
+          "gap_pct": 1.78,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "605289",
+          "name": "罗曼股份",
+          "close": 67.84,
+          "low": 64.45,
+          "high": 65.8,
+          "open": 69.26,
+          "gap_pct": 2.09,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "002903",
+          "name": "宇环数控",
+          "close": 21.26,
+          "low": 20.2,
+          "high": 20.62,
+          "open": 21.69,
+          "gap_pct": 2.02,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "603108",
+          "name": "润达医疗",
+          "close": 8.05,
+          "low": 7.65,
+          "high": 7.8,
+          "open": 8.05,
+          "gap_pct": 0.0,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "003004",
+          "name": "声迅股份",
+          "close": 44.32,
+          "low": 42.11,
+          "high": 42.99,
+          "open": 44.0,
+          "gap_pct": -0.72,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "000058",
+          "name": "深赛格",
+          "close": 6.19,
+          "low": 5.89,
+          "high": 6.0,
+          "open": 6.2,
+          "gap_pct": 0.16,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "600996",
+          "name": "贵广网络",
+          "close": 5.63,
+          "low": 5.35,
+          "high": 5.46,
+          "open": 5.6,
+          "gap_pct": -0.53,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "002878",
+          "name": "元隆雅图",
+          "close": 12.27,
+          "low": 11.66,
+          "high": 11.9,
+          "open": 12.28,
+          "gap_pct": 0.08,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "区间外"
+        },
+        {
+          "code": "605118",
+          "name": "力鼎光电",
+          "close": 26.63,
+          "low": 25.3,
+          "high": 25.83,
+          "open": 29.29,
+          "gap_pct": 9.99,
+          "tier": "C",
+          "sub_module": "C",
+          "status": "开盘封涨跌停跳过"
+        },
+        {
+          "code": "002139",
+          "name": "拓邦股份",
+          "close": 11.91,
+          "low": 11.68,
+          "high": 11.79,
+          "open": 12.02,
+          "gap_pct": 0.92,
+          "tier": "M2",
+          "sub_module": "M2",
+          "status": "区间外"
+        }
+      ]
+    }
+  }
+}
