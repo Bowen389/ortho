@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "date": "2026-12-25",
+  "next_session": "2026-12-28",
+  "complete": true,
+  "pending": [],
+  "distinct": 4,
+  "overlaps": {
+    "002882": {
+      "name": "金龙羽",
+      "engines": [
+        "FB-Next",
+        "23-B2+"
+      ]
+    }
+  },
+  "strategies": {
+    "rl": {
+      "key": "rl",
+      "name": "RL-Dragon+",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 4 板，近 3 日最高 5 板，跌停 68 家，连板晋级率 37.5%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高板 5 日均换手最低 1 只，不递补",
+      "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "g3": {
+      "key": "g3",
+      "name": "G3 单独运行",
+      "weight": "7.7%（半仓降波）",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "独立反包龙头，A 池优先不降 B，单票建议控仓 ≤8% 总资金",
+      "gap": "正常交易且开盘不封涨跌停",
+      "rank": "A 池优先不降 B，同池按前 20 日均额降序",
+      "limit": "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖，涨停顺延最多 5 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "v3": {
+      "key": "v3",
+      "name": "V3-Next+",
+      "weight": "15.5%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "沪深300 3902.84，MA20 为 4001.14",
+      "gap": "−2% 至 −0.5%（不含上界）",
+      "rank": "VWAP 乖离升序，保留前 10 名",
+      "limit": "每日最多 2 只（5 仓；T+2 收盘卖，涨停顺延最多 3 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "core": {
+      "key": "core",
+      "name": "Core-Rebound",
+      "weight": "15.5%",
+      "status": "无候选",
+      "enabled": true,
+      "reason": "前 20 日均额 ≥5 亿，换手 <20%",
+      "gap": "−5% 至 +6%",
+      "rank": "前 20 日均额降序",
+      "limit": "每日最多 2 只（6 仓；T+2 收盘卖，涨停顺延最多 5 次）",
+      "candidates": [],
+      "missing": []
+    },
+    "fb": {
+      "key": "fb",
+      "name": "FB-Next",
+      "weight": "15.5%",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "中证1000 5930.48，MA20 为 6149.97",
+      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
+      "rank": "严格首板，C2 优先，同档按开盘缺口升序",
+      "limit": "按空余仓位，最多 6 仓（T+2 收盘卖，涨停顺延最多 5 次）",
+      "candidates": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "close": 21.02,
+          "close_cents": 2102,
+          "low": 19.97,
+          "high": 20.59,
+          "low_cents": 1997,
+          "high_cents": 2059,
+          "note": "C1 · 严格首板 · 60 日位置比 0.951 · 换手 6.76% · 乖离 +3.21%",
+          "tier": "C1"
+        },
+        {
+          "code": "002645",
+          "name": "华宏科技",
+          "close": 13.54,
+          "close_cents": 1354,
+          "low": 12.87,
+          "high": 13.26,
+          "low_cents": 1287,
+          "high_cents": 1326,
+          "note": "C1 · 严格首板 · 60 日位置比 0.952 · 换手 9.32% · 乖离 +2.58%",
+          "tier": "C1"
+        },
+        {
+          "code": "603906",
+          "name": "龙蟠科技",
+          "close": 14.91,
+          "close_cents": 1491,
+          "low": 14.17,
+          "high": 14.61,
+          "low_cents": 1417,
+          "high_cents": 1461,
+          "note": "C1 · 严格首板 · 60 日位置比 0.955 · 换手 8.21% · 乖离 +2.83%",
+          "tier": "C1"
+        },
+        {
+          "code": "600120",
+          "name": "浙江东方",
+          "close": 4.77,
+          "close_cents": 477,
+          "low": 4.54,
+          "high": 4.67,
+          "low_cents": 454,
+          "high_cents": 467,
+          "note": "C1 · 严格首板 · 60 日位置比 0.985 · 换手 6.40% · 乖离 +2.38%",
+          "tier": "C1"
+        }
+      ],
+      "missing": []
+    },
+    "b2": {
+      "key": "b2",
+      "name": "23-B2+",
+      "weight": "15.5%",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "复权首板 N1 去秒板（均价涨 <8.5%），60 日位 <20%，量比 1.2–3，只取 Top1",
+      "gap": "−5% 至 +2%",
+      "rank": "复权首板 N1 去秒板，按 B2 分降序只取 Top1",
+      "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+      "candidates": [
+        {
+          "code": "002882",
+          "name": "金龙羽",
+          "close": 21.02,
+          "close_cents": 2102,
+          "low": 19.97,
+          "high": 21.44,
+          "low_cents": 1997,
+          "high_cents": 2144,
+          "note": "88.9 分 · 60 日位 16.9% · 量比 2.66 · 均价涨 6.57% · 成交 3.40 亿"
+        }
+      ],
+      "missing": []
+    },
+    "fore": {
+      "key": "fore",
+      "name": "FORE-CM2",
+      "weight": "15.0%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "触板 41 封板 23 炸板率 43.90%（昨 25.64%），≥3 元护栏",
+      "gap": "C −5% 至 −3%(扩−2%)；M2 −2% 至 −1%",
+      "rank": "C 优先于 M2，同档按成交额降序（M2 需同业同伴中位数 >0）",
+      "limit": "每日最多 2 只（T+2 收盘卖，涨停顺延最多 3 次；已剔除 W2）",
+      "candidates": [],
+      "missing": [],
+      "market": {
+        "touched": 41,
+        "sealed": 23,
+        "failed": 18,
+        "rate": 43.9,
+        "prev_rate": 25.64
+      },
+      "sealed_universe": {
+        "600058": {
+          "close": 8.36,
+          "close_cents": 836,
+          "name": "五矿发展"
+        },
+        "600120": {
+          "close": 4.77,
+          "close_cents": 477,
+          "name": "浙江东方"
+        },
+        "600152": {
+          "close": 7.07,
+          "close_cents": 707,
+          "name": "维科技术"
+        },
+        "600293": {
+          "close": 3.33,
+          "close_cents": 333,
+          "name": "三峡新材"
+        },
+        "600392": {
+          "close": 15.65,
+          "close_cents": 1565,
+          "name": "盛和资源"
+        },
+        "600579": {
+          "close": 7.29,
+          "close_cents": 729,
+          "name": "中化装备"
+        },
+        "600868": {
+          "close": 2.63,
+          "close_cents": 263,
+          "name": "梅雁吉祥"
+        },
+        "603138": {
+          "close": 14.33,
+          "close_cents": 1433,
+          "name": "海量数据"
+        },
+        "603221": {
+          "close": 18.77,
+          "close_cents": 1877,
+          "name": "爱丽家居"
+        },
+        "603232": {
+          "close": 24.62,
+          "close_cents": 2462,
+          "name": "格尔软件"
+        },
+        "603906": {
+          "close": 14.91,
+          "close_cents": 1491,
+          "name": "龙蟠科技"
+        },
+        "000985": {
+          "close": 18.55,
+          "close_cents": 1855,
+          "name": "大庆华科"
+        },
+        "002012": {
+          "close": 5.7,
+          "close_cents": 570,
+          "name": "凯恩股份"
+        },
+        "002101": {
+          "close": 10.66,
+          "close_cents": 1066,
+          "name": "广东鸿图"
+        },
+        "002104": {
+          "close": 13.43,
+          "close_cents": 1343,
+          "name": "恒宝股份"
+        },
+        "002212": {
+          "close": 8.47,
+          "close_cents": 847,
+          "name": "天融信"
+        },
+        "002235": {
+          "close": 7.26,
+          "close_cents": 726,
+          "name": "安妮股份"
+        },
+        "002439": {
+          "close": 17.41,
+          "close_cents": 1741,
+          "name": "启明星辰"
+        },
+        "002474": {
+          "close": 6.31,
+          "close_cents": 631,
+          "name": "榕基软件"
+        },
+        "002645": {
+          "close": 13.54,
+          "close_cents": 1354,
+          "name": "华宏科技"
+        },
+        "002702": {
+          "close": 5.17,
+          "close_cents": 517,
+          "name": "海欣食品"
+        },
+        "002882": {
+          "close": 21.02,
+          "close_cents": 2102,
+          "name": "金龙羽"
+        },
+        "002889": {
+          "close": 18.33,
+          "close_cents": 1833,
+          "name": "东方嘉盛"
+        }
+      }
+    }
+  }
+}
