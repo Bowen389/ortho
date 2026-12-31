@@ -1,44 +1,108 @@
 {
   "schema": 1,
-  "date": "2026-12-30",
-  "next_session": "2026-12-31",
+  "date": "2026-12-31",
+  "next_session": "2027-01-04",
   "complete": true,
   "pending": [],
-  "distinct": 12,
+  "distinct": 39,
   "overlaps": {
-    "603906": {
-      "name": "龙蟠科技",
+    "003040": {
+      "name": "楚天龙",
       "engines": [
         "G3 单独运行",
         "Core-Rebound"
       ]
     },
-    "603876": {
-      "name": "鼎胜新材",
+    "603052": {
+      "name": "可川科技",
       "engines": [
         "FB-Next",
         "FORE-CM2"
       ]
     },
-    "002812": {
-      "name": "恩捷股份",
+    "603063": {
+      "name": "禾望电气",
       "engines": [
         "FB-Next",
         "FORE-CM2"
       ]
     },
-    "002105": {
-      "name": "信隆健康",
+    "600857": {
+      "name": "宁波中百",
       "engines": [
         "FB-Next",
         "FORE-CM2"
       ]
     },
-    "002378": {
-      "name": "章源钨业",
+    "000547": {
+      "name": "航天发展",
       "engines": [
         "FB-Next",
-        "23-B2+"
+        "FORE-CM2"
+      ]
+    },
+    "000017": {
+      "name": "深中华A",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "603912": {
+      "name": "佳力图",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "603859": {
+      "name": "能科科技",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "002178": {
+      "name": "延华智能",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "002827": {
+      "name": "高争民爆",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "000737": {
+      "name": "北方铜业",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "603979": {
+      "name": "金诚信",
+      "engines": [
+        "FB-Next",
+        "23-B2+",
+        "FORE-CM2"
+      ]
+    },
+    "603993": {
+      "name": "洛阳钼业",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
+      ]
+    },
+    "601168": {
+      "name": "西部矿业",
+      "engines": [
+        "FB-Next",
+        "FORE-CM2"
       ]
     }
   },
@@ -49,7 +113,7 @@
       "weight": "15.5%",
       "status": "门控关闭",
       "enabled": false,
-      "reason": "最高 3 板，近 3 日最高 4 板，跌停 48 家，连板晋级率 14.3%",
+      "reason": "最高 3 板，近 3 日最高 4 板，跌停 16 家，连板晋级率 42.9%",
       "gap": "−3% 至 +7%",
       "rank": "只核对最高板 5 日均换手最低 1 只，不递补",
       "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
@@ -68,15 +132,63 @@
       "limit": "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖，涨停顺延最多 5 次）",
       "candidates": [
         {
-          "code": "603906",
-          "name": "龙蟠科技",
-          "close": 17.05,
-          "close_cents": 1705,
-          "low": 15.36,
-          "high": 18.75,
-          "low_cents": 1536,
-          "high_cents": 1875,
-          "note": "A 池 · 3 分 · 前 20 日均额 5.24 亿",
+          "code": "603232",
+          "name": "格尔软件",
+          "close": 28.18,
+          "close_cents": 2818,
+          "low": 25.37,
+          "high": 30.99,
+          "low_cents": 2537,
+          "high_cents": 3099,
+          "note": "A 池 · 3 分 · 前 20 日均额 12.37 亿",
+          "tier": "A"
+        },
+        {
+          "code": "003040",
+          "name": "楚天龙",
+          "close": 14.72,
+          "close_cents": 1472,
+          "low": 13.26,
+          "high": 16.18,
+          "low_cents": 1326,
+          "high_cents": 1618,
+          "note": "A 池 · 3 分 · 前 20 日均额 10.60 亿",
+          "tier": "A"
+        },
+        {
+          "code": "600571",
+          "name": "信雅达",
+          "close": 12.79,
+          "close_cents": 1279,
+          "low": 11.52,
+          "high": 14.06,
+          "low_cents": 1152,
+          "high_cents": 1406,
+          "note": "A 池 · 3 分 · 前 20 日均额 6.06 亿",
+          "tier": "A"
+        },
+        {
+          "code": "002292",
+          "name": "奥飞娱乐",
+          "close": 8.91,
+          "close_cents": 891,
+          "low": 8.03,
+          "high": 9.79,
+          "low_cents": 803,
+          "high_cents": 979,
+          "note": "A 池 · 3 分 · 前 20 日均额 4.54 亿",
+          "tier": "A"
+        },
+        {
+          "code": "000890",
+          "name": "法尔胜",
+          "close": 3.84,
+          "close_cents": 384,
+          "low": 3.47,
+          "high": 4.21,
+          "low_cents": 347,
+          "high_cents": 421,
+          "note": "A 池 · 3 分 · 前 20 日均额 2.73 亿",
           "tier": "A"
         }
       ],
@@ -86,13 +198,124 @@
       "key": "v3",
       "name": "V3-Next+",
       "weight": "15.5%",
-      "status": "门控关闭",
-      "enabled": false,
-      "reason": "沪深300 3950.52，MA20 为 3975.63",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "沪深300 3985.80，MA20 为 3971.92",
       "gap": "−2% 至 −0.5%（不含上界）",
       "rank": "VWAP 乖离升序，保留前 10 名",
       "limit": "每日最多 2 只（5 仓；T+2 收盘卖，涨停顺延最多 3 次）",
-      "candidates": [],
+      "candidates": [
+        {
+          "code": "601766",
+          "name": "中国中车",
+          "close": 7.03,
+          "close_cents": 703,
+          "low": 6.89,
+          "high": 6.99,
+          "low_cents": 689,
+          "high_cents": 699,
+          "note": "VWAP 乖离 -0.29% · 振幅 1.71% · 均额 8.44 亿"
+        },
+        {
+          "code": "600320",
+          "name": "振华重工",
+          "close": 5.58,
+          "close_cents": 558,
+          "low": 5.47,
+          "high": 5.55,
+          "low_cents": 547,
+          "high_cents": 555,
+          "note": "VWAP 乖离 -0.22% · 振幅 2.72% · 均额 2.67 亿"
+        },
+        {
+          "code": "601225",
+          "name": "陕西煤业",
+          "close": 30.06,
+          "close_cents": 3006,
+          "low": 29.46,
+          "high": 29.9,
+          "low_cents": 2946,
+          "high_cents": 2990,
+          "note": "VWAP 乖离 -0.21% · 振幅 1.93% · 均额 8.72 亿"
+        },
+        {
+          "code": "601668",
+          "name": "中国建筑",
+          "close": 4.92,
+          "close_cents": 492,
+          "low": 4.83,
+          "high": 4.89,
+          "low_cents": 483,
+          "high_cents": 489,
+          "note": "VWAP 乖离 -0.14% · 振幅 1.02% · 均额 10.28 亿"
+        },
+        {
+          "code": "000729",
+          "name": "燕京啤酒",
+          "close": 13.64,
+          "close_cents": 1364,
+          "low": 13.37,
+          "high": 13.57,
+          "low_cents": 1337,
+          "high_cents": 1357,
+          "note": "VWAP 乖离 -0.14% · 振幅 4.04% · 均额 3.36 亿"
+        },
+        {
+          "code": "603138",
+          "name": "海量数据",
+          "close": 17.41,
+          "close_cents": 1741,
+          "low": 17.07,
+          "high": 17.32,
+          "low_cents": 1707,
+          "high_cents": 1732,
+          "note": "VWAP 乖离 -0.00% · 振幅 0.00% · 均额 2.72 亿"
+        },
+        {
+          "code": "002987",
+          "name": "京北方",
+          "close": 13.99,
+          "close_cents": 1399,
+          "low": 13.72,
+          "high": 13.92,
+          "low_cents": 1372,
+          "high_cents": 1392,
+          "note": "VWAP 乖离 +0.00% · 振幅 0.00% · 均额 4.84 亿"
+        },
+        {
+          "code": "002912",
+          "name": "中新赛克",
+          "close": 31.28,
+          "close_cents": 3128,
+          "low": 30.66,
+          "high": 31.12,
+          "low_cents": 3066,
+          "high_cents": 3112,
+          "note": "VWAP 乖离 +0.00% · 振幅 0.00% · 均额 2.08 亿"
+        },
+        {
+          "code": "600741",
+          "name": "华域汽车",
+          "close": 17.23,
+          "close_cents": 1723,
+          "low": 16.89,
+          "high": 17.14,
+          "low_cents": 1689,
+          "high_cents": 1714,
+          "note": "VWAP 乖离 +0.02% · 振幅 1.52% · 均额 3.29 亿"
+        },
+        {
+          "code": "600598",
+          "name": "北大荒",
+          "close": 14.9,
+          "close_cents": 1490,
+          "low": 14.61,
+          "high": 14.82,
+          "low_cents": 1461,
+          "high_cents": 1482,
+          "note": "VWAP 乖离 +0.04% · 振幅 3.33% · 均额 2.22 亿"
+        }
+      ],
       "missing": []
     },
     "core": {
@@ -107,15 +330,15 @@
       "limit": "每日最多 2 只（6 仓；T+2 收盘卖，涨停顺延最多 5 次）",
       "candidates": [
         {
-          "code": "603906",
-          "name": "龙蟠科技",
-          "close": 17.05,
-          "close_cents": 1705,
-          "low": 16.2,
-          "high": 18.07,
-          "low_cents": 1620,
-          "high_cents": 1807,
-          "note": "均额 5.24 亿 · 换手 17.98%"
+          "code": "003040",
+          "name": "楚天龙",
+          "close": 14.72,
+          "close_cents": 1472,
+          "low": 13.99,
+          "high": 15.6,
+          "low_cents": 1399,
+          "high_cents": 1560,
+          "note": "均额 10.60 亿 · 换手 9.86%"
         }
       ],
       "missing": []
@@ -126,129 +349,237 @@
       "weight": "15.5%",
       "status": "有候选",
       "enabled": true,
-      "reason": "中证1000 5879.39，MA20 为 6098.40",
+      "reason": "中证1000 6007.67，MA20 为 6082.99",
       "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
       "rank": "严格首板，C2 优先，同档按开盘缺口升序",
       "limit": "按空余仓位，最多 6 仓（T+2 收盘卖，涨停顺延最多 5 次）",
       "candidates": [
         {
-          "code": "000020",
-          "name": "深华发Ａ",
-          "close": 9.65,
-          "close_cents": 965,
-          "low": 9.17,
-          "high": 9.45,
-          "low_cents": 917,
-          "high_cents": 945,
-          "note": "C1 · 严格首板 · 60 日位置比 0.851 · 换手 6.89% · 乖离 +5.07%",
+          "code": "603052",
+          "name": "可川科技",
+          "close": 31.46,
+          "close_cents": 3146,
+          "low": 29.89,
+          "high": 30.83,
+          "low_cents": 2989,
+          "high_cents": 3083,
+          "note": "C1 · 严格首板 · 60 日位置比 0.825 · 换手 2.49% · 乖离 +2.52%",
           "tier": "C1"
         },
         {
-          "code": "000717",
-          "name": "中南股份",
-          "close": 1.87,
-          "close_cents": 187,
-          "low": 1.78,
-          "high": 1.83,
-          "low_cents": 178,
-          "high_cents": 183,
-          "note": "C1 · 严格首板 · 60 日位置比 0.885 · 换手 3.26% · 乖离 +1.95%",
+          "code": "603063",
+          "name": "禾望电气",
+          "close": 17.89,
+          "close_cents": 1789,
+          "low": 17.0,
+          "high": 17.53,
+          "low_cents": 1700,
+          "high_cents": 1753,
+          "note": "C1 · 严格首板 · 60 日位置比 0.833 · 换手 4.25% · 乖离 +1.63%",
           "tier": "C1"
         },
         {
-          "code": "603876",
-          "name": "鼎胜新材",
-          "close": 12.27,
-          "close_cents": 1227,
-          "low": 11.66,
-          "high": 12.02,
-          "low_cents": 1166,
-          "high_cents": 1202,
-          "note": "C1 · 严格首板 · 60 日位置比 0.893 · 换手 4.93% · 乖离 +1.70%",
+          "code": "600857",
+          "name": "宁波中百",
+          "close": 12.24,
+          "close_cents": 1224,
+          "low": 11.63,
+          "high": 11.99,
+          "low_cents": 1163,
+          "high_cents": 1199,
+          "note": "C1 · 严格首板 · 60 日位置比 0.841 · 换手 4.08% · 乖离 +2.07%",
           "tier": "C1"
         },
         {
-          "code": "002812",
-          "name": "恩捷股份",
-          "close": 43.29,
-          "close_cents": 4329,
-          "low": 41.13,
-          "high": 42.42,
-          "low_cents": 4113,
-          "high_cents": 4242,
-          "note": "C1 · 严格首板 · 60 日位置比 0.897 · 换手 4.66% · 乖离 +2.30%",
+          "code": "000547",
+          "name": "航天发展",
+          "close": 10.66,
+          "close_cents": 1066,
+          "low": 10.13,
+          "high": 10.44,
+          "low_cents": 1013,
+          "high_cents": 1044,
+          "note": "C1 · 严格首板 · 60 日位置比 0.857 · 换手 6.41% · 乖离 +1.74%",
           "tier": "C1"
         },
         {
-          "code": "002105",
-          "name": "信隆健康",
-          "close": 5.05,
-          "close_cents": 505,
-          "low": 4.8,
-          "high": 4.94,
-          "low_cents": 480,
-          "high_cents": 494,
-          "note": "C1 · 严格首板 · 60 日位置比 0.912 · 换手 6.47% · 乖离 +3.62%",
+          "code": "000017",
+          "name": "深中华A",
+          "close": 5.37,
+          "close_cents": 537,
+          "low": 5.11,
+          "high": 5.26,
+          "low_cents": 511,
+          "high_cents": 526,
+          "note": "C1 · 严格首板 · 60 日位置比 0.863 · 换手 6.53% · 乖离 +2.33%",
           "tier": "C1"
         },
         {
-          "code": "002378",
-          "name": "章源钨业",
-          "close": 16.7,
-          "close_cents": 1670,
-          "low": 15.87,
-          "high": 16.36,
-          "low_cents": 1587,
-          "high_cents": 1636,
-          "note": "C1 · 严格首板 · 60 日位置比 0.920 · 换手 3.81% · 乖离 +4.57%",
+          "code": "603912",
+          "name": "佳力图",
+          "close": 6.2,
+          "close_cents": 620,
+          "low": 5.89,
+          "high": 6.07,
+          "low_cents": 589,
+          "high_cents": 607,
+          "note": "C1 · 严格首板 · 60 日位置比 0.867 · 换手 3.06% · 乖离 +2.72%",
           "tier": "C1"
         },
         {
-          "code": "002805",
-          "name": "丰元股份",
-          "close": 13.45,
-          "close_cents": 1345,
-          "low": 12.78,
-          "high": 13.18,
-          "low_cents": 1278,
-          "high_cents": 1318,
-          "note": "C1 · 严格首板 · 60 日位置比 0.934 · 换手 9.48% · 乖离 +6.89%",
+          "code": "603859",
+          "name": "能科科技",
+          "close": 34.17,
+          "close_cents": 3417,
+          "low": 32.47,
+          "high": 33.48,
+          "low_cents": 3247,
+          "high_cents": 3348,
+          "note": "C1 · 严格首板 · 60 日位置比 0.876 · 换手 4.23% · 乖离 +2.96%",
           "tier": "C1"
         },
         {
-          "code": "601106",
-          "name": "中国一重",
-          "close": 2.87,
-          "close_cents": 287,
-          "low": 2.73,
-          "high": 2.81,
-          "low_cents": 273,
-          "high_cents": 281,
-          "note": "C1 · 严格首板 · 60 日位置比 0.949 · 换手 2.70% · 乖离 +1.56%",
+          "code": "002178",
+          "name": "延华智能",
+          "close": 4.27,
+          "close_cents": 427,
+          "low": 4.06,
+          "high": 4.18,
+          "low_cents": 406,
+          "high_cents": 418,
+          "note": "C1 · 严格首板 · 60 日位置比 0.879 · 换手 5.15% · 乖离 +2.19%",
           "tier": "C1"
         },
         {
-          "code": "000839",
-          "name": "国安股份",
-          "close": 2.6,
-          "close_cents": 260,
-          "low": 2.47,
-          "high": 2.54,
-          "low_cents": 247,
-          "high_cents": 254,
-          "note": "C1 · 严格首板 · 60 日位置比 0.959 · 换手 5.89% · 乖离 +1.50%",
+          "code": "605133",
+          "name": "嵘泰股份",
+          "close": 25.01,
+          "close_cents": 2501,
+          "low": 23.76,
+          "high": 24.5,
+          "low_cents": 2376,
+          "high_cents": 2450,
+          "note": "C1 · 严格首板 · 60 日位置比 0.894 · 换手 4.18% · 乖离 +2.57%",
           "tier": "C1"
         },
         {
-          "code": "000688",
-          "name": "国城矿业",
-          "close": 19.7,
-          "close_cents": 1970,
-          "low": 18.72,
-          "high": 19.3,
-          "low_cents": 1872,
-          "high_cents": 1930,
-          "note": "C1 · 严格首板 · 60 日位置比 0.976 · 换手 3.16% · 乖离 +4.57%",
+          "code": "001208",
+          "name": "华菱线缆",
+          "close": 11.77,
+          "close_cents": 1177,
+          "low": 11.19,
+          "high": 11.53,
+          "low_cents": 1119,
+          "high_cents": 1153,
+          "note": "C1 · 严格首板 · 60 日位置比 0.894 · 换手 7.38% · 乖离 +1.77%",
+          "tier": "C1"
+        },
+        {
+          "code": "002827",
+          "name": "高争民爆",
+          "close": 51.01,
+          "close_cents": 5101,
+          "low": 48.46,
+          "high": 49.98,
+          "low_cents": 4846,
+          "high_cents": 4998,
+          "note": "C1 · 严格首板 · 60 日位置比 0.914 · 换手 3.12% · 乖离 +2.39%",
+          "tier": "C1"
+        },
+        {
+          "code": "000737",
+          "name": "北方铜业",
+          "close": 10.05,
+          "close_cents": 1005,
+          "low": 9.55,
+          "high": 9.84,
+          "low_cents": 955,
+          "high_cents": 984,
+          "note": "C1 · 严格首板 · 60 日位置比 0.934 · 换手 5.68% · 乖离 +2.32%",
+          "tier": "C1"
+        },
+        {
+          "code": "603979",
+          "name": "金诚信",
+          "close": 49.91,
+          "close_cents": 4991,
+          "low": 47.42,
+          "high": 48.91,
+          "low_cents": 4742,
+          "high_cents": 4891,
+          "note": "C1 · 严格首板 · 60 日位置比 0.936 · 换手 1.22% · 乖离 +2.83%",
+          "tier": "C1"
+        },
+        {
+          "code": "603956",
+          "name": "威派格",
+          "close": 7.32,
+          "close_cents": 732,
+          "low": 6.96,
+          "high": 7.17,
+          "low_cents": 696,
+          "high_cents": 717,
+          "note": "C1 · 严格首板 · 60 日位置比 0.938 · 换手 5.57% · 乖离 +3.07%",
+          "tier": "C1"
+        },
+        {
+          "code": "605398",
+          "name": "新炬网络",
+          "close": 22.99,
+          "close_cents": 2299,
+          "low": 21.85,
+          "high": 22.53,
+          "low_cents": 2185,
+          "high_cents": 2253,
+          "note": "C1 · 严格首板 · 60 日位置比 0.944 · 换手 4.91% · 乖离 +4.27%",
+          "tier": "C1"
+        },
+        {
+          "code": "603993",
+          "name": "洛阳钼业",
+          "close": 13.38,
+          "close_cents": 1338,
+          "low": 12.72,
+          "high": 13.11,
+          "low_cents": 1272,
+          "high_cents": 1311,
+          "note": "C1 · 严格首板 · 60 日位置比 0.962 · 换手 2.32% · 乖离 +2.19%",
+          "tier": "C1"
+        },
+        {
+          "code": "601168",
+          "name": "西部矿业",
+          "close": 28.18,
+          "close_cents": 2818,
+          "low": 26.78,
+          "high": 27.61,
+          "low_cents": 2678,
+          "high_cents": 2761,
+          "note": "C1 · 严格首板 · 60 日位置比 0.983 · 换手 3.51% · 乖离 +2.46%",
+          "tier": "C1"
+        },
+        {
+          "code": "603039",
+          "name": "泛微网络",
+          "close": 35.97,
+          "close_cents": 3597,
+          "low": 34.18,
+          "high": 35.25,
+          "low_cents": 3418,
+          "high_cents": 3525,
+          "note": "C1 · 严格首板 · 60 日位置比 0.990 · 换手 6.64% · 乖离 +2.95%",
+          "tier": "C1"
+        },
+        {
+          "code": "000408",
+          "name": "藏格矿业",
+          "close": 70.2,
+          "close_cents": 7020,
+          "low": 66.69,
+          "high": 68.79,
+          "low_cents": 6669,
+          "high_cents": 6879,
+          "note": "C1 · 严格首板 · 60 日位置比 1.000 · 换手 1.58% · 乖离 +2.80%",
           "tier": "C1"
         }
       ],
@@ -266,15 +597,15 @@
       "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
       "candidates": [
         {
-          "code": "002378",
-          "name": "章源钨业",
-          "close": 16.7,
-          "close_cents": 1670,
-          "low": 15.87,
-          "high": 17.03,
-          "low_cents": 1587,
-          "high_cents": 1703,
-          "note": "97.8 分 · 60 日位 10.4% · 量比 1.65 · 均价涨 5.20% · 成交 7.27 亿"
+          "code": "603979",
+          "name": "金诚信",
+          "close": 49.91,
+          "close_cents": 4991,
+          "low": 47.42,
+          "high": 50.9,
+          "low_cents": 4742,
+          "high_cents": 5090,
+          "note": "97.8 分 · 60 日位 7.9% · 量比 1.22 · 均价涨 6.97% · 成交 3.96 亿"
         }
       ],
       "missing": []
@@ -285,266 +616,577 @@
       "weight": "15.0%",
       "status": "有候选",
       "enabled": true,
-      "reason": "触板 57 封板 38 炸板率 33.33%（昨 22.39%），≥3 元护栏",
+      "reason": "触板 80 封板 61 炸板率 23.75%（昨 33.33%），≥3 元护栏",
       "gap": "C −5% 至 −3%(扩−2%)；M2 −2% 至 −1%",
       "rank": "C 优先于 M2，同档按成交额降序（M2 需同业同伴中位数 >0）",
       "limit": "每日最多 2 只（T+2 收盘卖，涨停顺延最多 3 次；已剔除 W2）",
       "candidates": [
         {
-          "code": "002812",
-          "name": "恩捷股份",
-          "close": 43.29,
-          "close_cents": 4329,
-          "low": 41.13,
-          "high": 41.99,
-          "low_cents": 4113,
-          "high_cents": 4199,
-          "note": "C 低位低开 · 成交 16.16 亿 · 60 日位 28.8% · 5 日量比 3.01",
+          "code": "603993",
+          "name": "洛阳钼业",
+          "close": 13.38,
+          "close_cents": 1338,
+          "low": 12.72,
+          "high": 12.97,
+          "low_cents": 1272,
+          "high_cents": 1297,
+          "note": "C 低位低开 · 成交 53.09 亿 · 60 日位 34.9% · 5 日量比 3.64",
           "tier": "C",
           "sub_module": "C",
-          "amount": 1616024601
+          "amount": 5308856724
         },
         {
-          "code": "603876",
-          "name": "鼎胜新材",
-          "close": 12.27,
-          "close_cents": 1227,
-          "low": 11.66,
-          "high": 11.9,
-          "low_cents": 1166,
-          "high_cents": 1190,
-          "note": "C 低位低开 · 成交 5.53 亿 · 60 日位 22.9% · 5 日量比 3.13",
+          "code": "000158",
+          "name": "常山北明",
+          "close": 16.1,
+          "close_cents": 1610,
+          "low": 15.3,
+          "high": 15.61,
+          "low_cents": 1530,
+          "high_cents": 1561,
+          "note": "C 低位低开 · 成交 32.78 亿 · 60 日位 35.0% · 5 日量比 0.80",
           "tier": "C",
           "sub_module": "C",
-          "amount": 553178537
+          "amount": 3278086409
         },
         {
-          "code": "002105",
-          "name": "信隆健康",
-          "close": 5.05,
-          "close_cents": 505,
-          "low": 4.8,
-          "high": 4.89,
-          "low_cents": 480,
-          "high_cents": 489,
-          "note": "C 低位低开 · 成交 1.15 亿 · 60 日位 33.1% · 5 日量比 2.91",
+          "code": "601168",
+          "name": "西部矿业",
+          "close": 28.18,
+          "close_cents": 2818,
+          "low": 26.78,
+          "high": 27.33,
+          "low_cents": 2678,
+          "high_cents": 2733,
+          "note": "C 低位低开 · 成交 23.03 亿 · 60 日位 35.5% · 5 日量比 3.06",
           "tier": "C",
           "sub_module": "C",
-          "amount": 114867871
+          "amount": 2303040464
         },
         {
-          "code": "002543",
-          "name": "万和电气",
-          "close": 6.57,
-          "close_cents": 657,
-          "low": 6.25,
-          "high": 6.37,
-          "low_cents": 625,
-          "high_cents": 637,
-          "note": "C 低位低开 · 成交 1.04 亿 · 60 日位 30.2% · 5 日量比 2.69",
+          "code": "000547",
+          "name": "航天发展",
+          "close": 10.66,
+          "close_cents": 1066,
+          "low": 10.13,
+          "high": 10.34,
+          "low_cents": 1013,
+          "high_cents": 1034,
+          "note": "C 低位低开 · 成交 10.68 亿 · 60 日位 25.9% · 5 日量比 2.31",
           "tier": "C",
           "sub_module": "C",
-          "amount": 104398731
+          "amount": 1067806448
+        },
+        {
+          "code": "000737",
+          "name": "北方铜业",
+          "close": 10.05,
+          "close_cents": 1005,
+          "low": 9.55,
+          "high": 9.74,
+          "low_cents": 955,
+          "high_cents": 974,
+          "note": "C 低位低开 · 成交 10.62 亿 · 60 日位 22.8% · 5 日量比 6.12",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 1061827381
+        },
+        {
+          "code": "002827",
+          "name": "高争民爆",
+          "close": 51.01,
+          "close_cents": 5101,
+          "low": 48.46,
+          "high": 49.47,
+          "low_cents": 4846,
+          "high_cents": 4947,
+          "note": "C 低位低开 · 成交 4.29 亿 · 60 日位 26.9% · 5 日量比 2.33",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 428928560
+        },
+        {
+          "code": "603979",
+          "name": "金诚信",
+          "close": 49.91,
+          "close_cents": 4991,
+          "low": 47.42,
+          "high": 48.41,
+          "low_cents": 4742,
+          "high_cents": 4841,
+          "note": "C 低位低开 · 成交 3.96 亿 · 60 日位 21.7% · 5 日量比 1.91",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 396358693
+        },
+        {
+          "code": "603803",
+          "name": "瑞斯康达",
+          "close": 8.53,
+          "close_cents": 853,
+          "low": 8.11,
+          "high": 8.27,
+          "low_cents": 811,
+          "high_cents": 827,
+          "note": "C 低位低开 · 成交 3.73 亿 · 60 日位 39.0% · 5 日量比 2.05",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 373178644
+        },
+        {
+          "code": "603063",
+          "name": "禾望电气",
+          "close": 17.89,
+          "close_cents": 1789,
+          "low": 17.0,
+          "high": 17.35,
+          "low_cents": 1700,
+          "high_cents": 1735,
+          "note": "C 低位低开 · 成交 3.46 亿 · 60 日位 18.1% · 5 日量比 2.05",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 345999294
+        },
+        {
+          "code": "603859",
+          "name": "能科科技",
+          "close": 34.17,
+          "close_cents": 3417,
+          "low": 32.47,
+          "high": 33.14,
+          "low_cents": 3247,
+          "high_cents": 3314,
+          "note": "C 低位低开 · 成交 3.43 亿 · 60 日位 25.0% · 5 日量比 1.79",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 343232409
+        },
+        {
+          "code": "001326",
+          "name": "联域股份",
+          "close": 68.11,
+          "close_cents": 6811,
+          "low": 64.71,
+          "high": 66.06,
+          "low_cents": 6471,
+          "high_cents": 6606,
+          "note": "C 低位低开 · 成交 2.97 亿 · 60 日位 32.5% · 5 日量比 0.90",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 296845004
+        },
+        {
+          "code": "002343",
+          "name": "慈文传媒",
+          "close": 5.42,
+          "close_cents": 542,
+          "low": 5.15,
+          "high": 5.25,
+          "low_cents": 515,
+          "high_cents": 525,
+          "note": "C 低位低开 · 成交 2.74 亿 · 60 日位 9.4% · 5 日量比 1.19",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 274223337
+        },
+        {
+          "code": "002178",
+          "name": "延华智能",
+          "close": 4.27,
+          "close_cents": 427,
+          "low": 4.06,
+          "high": 4.14,
+          "low_cents": 406,
+          "high_cents": 414,
+          "note": "C 低位低开 · 成交 1.53 亿 · 60 日位 25.7% · 5 日量比 3.07",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 153134582
+        },
+        {
+          "code": "000017",
+          "name": "深中华A",
+          "close": 5.37,
+          "close_cents": 537,
+          "low": 5.11,
+          "high": 5.2,
+          "low_cents": 511,
+          "high_cents": 520,
+          "note": "C 低位低开 · 成交 1.51 亿 · 60 日位 22.3% · 5 日量比 1.56",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 151141759
+        },
+        {
+          "code": "603052",
+          "name": "可川科技",
+          "close": 31.46,
+          "close_cents": 3146,
+          "low": 29.89,
+          "high": 30.51,
+          "low_cents": 2989,
+          "high_cents": 3051,
+          "note": "C 低位低开 · 成交 1.44 亿 · 60 日位 21.0% · 5 日量比 1.53",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 143714670
+        },
+        {
+          "code": "603373",
+          "name": "安邦护卫",
+          "close": 37.53,
+          "close_cents": 3753,
+          "low": 35.66,
+          "high": 36.4,
+          "low_cents": 3566,
+          "high_cents": 3640,
+          "note": "C 低位低开 · 成交 1.12 亿 · 60 日位 35.2% · 5 日量比 2.35",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 111723414
+        },
+        {
+          "code": "600857",
+          "name": "宁波中百",
+          "close": 12.24,
+          "close_cents": 1224,
+          "low": 11.63,
+          "high": 11.87,
+          "low_cents": 1163,
+          "high_cents": 1187,
+          "note": "C 低位低开 · 成交 1.10 亿 · 60 日位 22.8% · 5 日量比 1.58",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 109646615
+        },
+        {
+          "code": "603912",
+          "name": "佳力图",
+          "close": 6.2,
+          "close_cents": 620,
+          "low": 5.89,
+          "high": 6.01,
+          "low_cents": 589,
+          "high_cents": 601,
+          "note": "C 低位低开 · 成交 1.00 亿 · 60 日位 22.8% · 5 日量比 2.27",
+          "tier": "C",
+          "sub_module": "C",
+          "amount": 100065413
         }
       ],
       "missing": [],
       "market": {
-        "touched": 57,
-        "sealed": 38,
+        "touched": 80,
+        "sealed": 61,
         "failed": 19,
-        "rate": 33.33,
-        "prev_rate": 22.39
+        "rate": 23.75,
+        "prev_rate": 33.33
       },
       "sealed_universe": {
-        "600241": {
-          "close": 7.63,
-          "close_cents": 763,
-          "name": "时代万恒"
+        "600131": {
+          "close": 15.22,
+          "close_cents": 1522,
+          "name": "国网信通"
         },
-        "600654": {
-          "close": 3.23,
-          "close_cents": 323,
-          "name": "中安科"
+        "600135": {
+          "close": 7.52,
+          "close_cents": 752,
+          "name": "乐凯胶片"
         },
-        "600665": {
-          "close": 3.07,
-          "close_cents": 307,
-          "name": "天地源"
+        "600571": {
+          "close": 12.79,
+          "close_cents": 1279,
+          "name": "信雅达"
+        },
+        "600588": {
+          "close": 10.76,
+          "close_cents": 1076,
+          "name": "用友网络"
         },
         "600850": {
-          "close": 16.95,
-          "close_cents": 1695,
+          "close": 18.65,
+          "close_cents": 1865,
           "name": "电科数字"
         },
-        "600881": {
-          "close": 1.3,
-          "close_cents": 130,
-          "name": "亚泰集团"
+        "600857": {
+          "close": 12.24,
+          "close_cents": 1224,
+          "name": "宁波中百"
         },
         "601068": {
-          "close": 3.93,
-          "close_cents": 393,
+          "close": 4.32,
+          "close_cents": 432,
           "name": "中铝国际"
         },
-        "601106": {
-          "close": 2.87,
-          "close_cents": 287,
-          "name": "中国一重"
+        "601168": {
+          "close": 28.18,
+          "close_cents": 2818,
+          "name": "西部矿业"
         },
-        "603026": {
-          "close": 48.35,
-          "close_cents": 4835,
-          "name": "石大胜华"
+        "601360": {
+          "close": 11.04,
+          "close_cents": 1104,
+          "name": "三六零"
         },
-        "603103": {
-          "close": 19.5,
-          "close_cents": 1950,
-          "name": "横店影视"
+        "603039": {
+          "close": 35.97,
+          "close_cents": 3597,
+          "name": "泛微网络"
+        },
+        "603040": {
+          "close": 49.54,
+          "close_cents": 4954,
+          "name": "新坐标"
+        },
+        "603052": {
+          "close": 31.46,
+          "close_cents": 3146,
+          "name": "可川科技"
+        },
+        "603063": {
+          "close": 17.89,
+          "close_cents": 1789,
+          "name": "禾望电气"
+        },
+        "603138": {
+          "close": 17.41,
+          "close_cents": 1741,
+          "name": "海量数据"
+        },
+        "603232": {
+          "close": 28.18,
+          "close_cents": 2818,
+          "name": "格尔软件"
+        },
+        "603373": {
+          "close": 37.53,
+          "close_cents": 3753,
+          "name": "安邦护卫"
         },
         "603458": {
-          "close": 7.04,
-          "close_cents": 704,
+          "close": 7.74,
+          "close_cents": 774,
           "name": "勘设股份"
         },
-        "603876": {
-          "close": 12.27,
-          "close_cents": 1227,
-          "name": "鼎胜新材"
+        "603496": {
+          "close": 23.49,
+          "close_cents": 2349,
+          "name": "恒为科技"
         },
-        "603906": {
-          "close": 17.05,
-          "close_cents": 1705,
-          "name": "龙蟠科技"
+        "603626": {
+          "close": 32.89,
+          "close_cents": 3289,
+          "name": "科森科技"
+        },
+        "603803": {
+          "close": 8.53,
+          "close_cents": 853,
+          "name": "瑞斯康达"
+        },
+        "603859": {
+          "close": 34.17,
+          "close_cents": 3417,
+          "name": "能科科技"
+        },
+        "603912": {
+          "close": 6.2,
+          "close_cents": 620,
+          "name": "佳力图"
+        },
+        "603956": {
+          "close": 7.32,
+          "close_cents": 732,
+          "name": "威派格"
+        },
+        "603979": {
+          "close": 49.91,
+          "close_cents": 4991,
+          "name": "金诚信"
+        },
+        "603993": {
+          "close": 13.38,
+          "close_cents": 1338,
+          "name": "洛阳钼业"
+        },
+        "605133": {
+          "close": 25.01,
+          "close_cents": 2501,
+          "name": "嵘泰股份"
         },
         "605255": {
-          "close": 29.81,
-          "close_cents": 2981,
+          "close": 32.79,
+          "close_cents": 3279,
           "name": "天普股份"
         },
-        "605318": {
-          "close": 94.2,
-          "close_cents": 9420,
-          "name": "法狮龙"
+        "605398": {
+          "close": 22.99,
+          "close_cents": 2299,
+          "name": "新炬网络"
         },
-        "605366": {
-          "close": 7.99,
-          "close_cents": 799,
-          "name": "宏柏新材"
+        "605566": {
+          "close": 28.12,
+          "close_cents": 2812,
+          "name": "福莱蒽特"
         },
-        "000020": {
-          "close": 9.65,
-          "close_cents": 965,
-          "name": "深华发Ａ"
+        "000017": {
+          "close": 5.37,
+          "close_cents": 537,
+          "name": "深中华A"
         },
-        "000151": {
-          "close": 9.13,
-          "close_cents": 913,
-          "name": "中成股份"
+        "000158": {
+          "close": 16.1,
+          "close_cents": 1610,
+          "name": "常山北明"
         },
-        "000402": {
-          "close": 1.85,
-          "close_cents": 185,
-          "name": "金融街"
+        "000408": {
+          "close": 70.2,
+          "close_cents": 7020,
+          "name": "藏格矿业"
         },
-        "000590": {
-          "close": 8.07,
-          "close_cents": 807,
-          "name": "古汉医药"
+        "000547": {
+          "close": 10.66,
+          "close_cents": 1066,
+          "name": "航天发展"
         },
-        "000688": {
-          "close": 19.7,
-          "close_cents": 1970,
-          "name": "国城矿业"
+        "000573": {
+          "close": 7.82,
+          "close_cents": 782,
+          "name": "粤宏远Ａ"
         },
-        "000695": {
-          "close": 11.4,
-          "close_cents": 1140,
-          "name": "滨海能源"
+        "000700": {
+          "close": 20.35,
+          "close_cents": 2035,
+          "name": "模塑科技"
         },
-        "000717": {
-          "close": 1.87,
-          "close_cents": 187,
-          "name": "中南股份"
+        "000737": {
+          "close": 10.05,
+          "close_cents": 1005,
+          "name": "北方铜业"
         },
-        "000839": {
-          "close": 2.6,
-          "close_cents": 260,
-          "name": "国安股份"
+        "000890": {
+          "close": 3.84,
+          "close_cents": 384,
+          "name": "法尔胜"
+        },
+        "000938": {
+          "close": 27.9,
+          "close_cents": 2790,
+          "name": "紫光股份"
+        },
+        "000948": {
+          "close": 16.83,
+          "close_cents": 1683,
+          "name": "南天信息"
+        },
+        "001208": {
+          "close": 11.77,
+          "close_cents": 1177,
+          "name": "华菱线缆"
         },
         "001257": {
-          "close": 18.93,
-          "close_cents": 1893,
+          "close": 20.82,
+          "close_cents": 2082,
           "name": "盛龙股份"
         },
-        "001306": {
-          "close": 71.28,
-          "close_cents": 7128,
-          "name": "夏厦精密"
+        "001311": {
+          "close": 17.47,
+          "close_cents": 1747,
+          "name": "多利科技"
         },
-        "002105": {
-          "close": 5.05,
-          "close_cents": 505,
-          "name": "信隆健康"
+        "001326": {
+          "close": 68.11,
+          "close_cents": 6811,
+          "name": "联域股份"
         },
-        "002116": {
-          "close": 6.68,
-          "close_cents": 668,
-          "name": "中国海诚"
+        "002048": {
+          "close": 22.86,
+          "close_cents": 2286,
+          "name": "宁波华翔"
         },
-        "002221": {
-          "close": 2.95,
-          "close_cents": 295,
-          "name": "东华能源"
+        "002164": {
+          "close": 28.58,
+          "close_cents": 2858,
+          "name": "宁波东力"
         },
-        "002378": {
-          "close": 16.7,
-          "close_cents": 1670,
-          "name": "章源钨业"
+        "002178": {
+          "close": 4.27,
+          "close_cents": 427,
+          "name": "延华智能"
         },
-        "002439": {
-          "close": 21.3,
-          "close_cents": 2130,
-          "name": "启明星辰"
+        "002197": {
+          "close": 8.64,
+          "close_cents": 864,
+          "name": "证通电子"
         },
-        "002474": {
-          "close": 7.6,
-          "close_cents": 760,
-          "name": "榕基软件"
+        "002212": {
+          "close": 11.47,
+          "close_cents": 1147,
+          "name": "天融信"
         },
-        "002482": {
-          "close": 1.27,
-          "close_cents": 127,
-          "name": "广田集团"
+        "002253": {
+          "close": 7.43,
+          "close_cents": 743,
+          "name": "川大智胜"
         },
-        "002543": {
-          "close": 6.57,
-          "close_cents": 657,
-          "name": "万和电气"
+        "002292": {
+          "close": 8.91,
+          "close_cents": 891,
+          "name": "奥飞娱乐"
         },
-        "002805": {
-          "close": 13.45,
-          "close_cents": 1345,
-          "name": "丰元股份"
+        "002338": {
+          "close": 48.85,
+          "close_cents": 4885,
+          "name": "奥普光电"
         },
-        "002812": {
-          "close": 43.29,
-          "close_cents": 4329,
-          "name": "恩捷股份"
+        "002343": {
+          "close": 5.42,
+          "close_cents": 542,
+          "name": "慈文传媒"
+        },
+        "002380": {
+          "close": 28.31,
+          "close_cents": 2831,
+          "name": "科远智慧"
+        },
+        "002827": {
+          "close": 51.01,
+          "close_cents": 5101,
+          "name": "高争民爆"
+        },
+        "002853": {
+          "close": 20.2,
+          "close_cents": 2020,
+          "name": "皮阿诺"
+        },
+        "002869": {
+          "close": 14.63,
+          "close_cents": 1463,
+          "name": "金溢科技"
         },
         "002912": {
-          "close": 28.44,
-          "close_cents": 2844,
+          "close": 31.28,
+          "close_cents": 3128,
           "name": "中新赛克"
         },
-        "002972": {
-          "close": 10.95,
-          "close_cents": 1095,
-          "name": "科安达"
+        "002987": {
+          "close": 13.99,
+          "close_cents": 1399,
+          "name": "京北方"
         },
         "003029": {
-          "close": 28.56,
-          "close_cents": 2856,
+          "close": 31.42,
+          "close_cents": 3142,
           "name": "吉大正元"
+        },
+        "003033": {
+          "close": 93.4,
+          "close_cents": 9340,
+          "name": "征和工业"
+        },
+        "003040": {
+          "close": 14.72,
+          "close_cents": 1472,
+          "name": "楚天龙"
         }
       }
     }
