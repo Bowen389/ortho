@@ -4,132 +4,89 @@
   "next_session": "2027-01-04",
   "complete": true,
   "pending": [],
-  "distinct": 39,
+  "distinct": 23,
   "overlaps": {
+    "000890": {
+      "name": "法尔胜",
+      "engines": [
+        "Rebound-S+ v2",
+        "G3 单独运行"
+      ]
+    },
     "003040": {
       "name": "楚天龙",
       "engines": [
-        "G3 单独运行",
-        "Core-Rebound"
-      ]
-    },
-    "603052": {
-      "name": "可川科技",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "603063": {
-      "name": "禾望电气",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "600857": {
-      "name": "宁波中百",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "000547": {
-      "name": "航天发展",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "000017": {
-      "name": "深中华A",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "603912": {
-      "name": "佳力图",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "603859": {
-      "name": "能科科技",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "002178": {
-      "name": "延华智能",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "002827": {
-      "name": "高争民爆",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "000737": {
-      "name": "北方铜业",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
+        "Rebound-S+ v2",
+        "G3 单独运行"
       ]
     },
     "603979": {
       "name": "金诚信",
       "engines": [
-        "FB-Next",
         "23-B2+",
-        "FORE-CM2"
-      ]
-    },
-    "603993": {
-      "name": "洛阳钼业",
-      "engines": [
-        "FB-Next",
-        "FORE-CM2"
-      ]
-    },
-    "601168": {
-      "name": "西部矿业",
-      "engines": [
-        "FB-Next",
         "FORE-CM2"
       ]
     }
   },
   "strategies": {
-    "rl": {
-      "key": "rl",
-      "name": "RL-Dragon+",
-      "weight": "15.5%",
-      "status": "门控关闭",
-      "enabled": false,
-      "reason": "最高 3 板，近 3 日最高 4 板，跌停 16 家，连板晋级率 42.9%",
-      "gap": "−3% 至 +7%",
-      "rank": "只核对最高板 5 日均换手最低 1 只，不递补",
-      "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
-      "candidates": [],
+    "rebound_v2": {
+      "key": "rebound_v2",
+      "name": "Rebound-S+ v2",
+      "weight": "25.0%",
+      "status": "有候选",
+      "enabled": true,
+      "reason": "核1(4+1维≥65/85+哑铃避平开谷) ∪ 核2(V6双臂超跌:仅个股回撤>30%)，同业限1只，T+1浮亏≥5%次日开盘止损",
+      "gap": "核1 哑铃[-5%,0%)∪[+2%,+6%]避开[0%,+2%)；核2 V6 ≥−5%",
+      "rank": "总分降序（核1 ≥65/85 或核2 V6 双臂超跌），同业最多 1 只",
+      "limit": "每日最多 2 只（4 仓；T+2 收盘卖涨停顺延 ≤5 次；T+1 较开盘浮亏 ≥5% 则 T+2 开盘止损）",
+      "candidates": [
+        {
+          "code": "000890",
+          "name": "法尔胜",
+          "close": 3.84,
+          "close_cents": 384,
+          "low": 3.65,
+          "high": 4.21,
+          "low_cents": 365,
+          "high_cents": 421,
+          "note": "双核 · 盘后 45/65 分(仅[-5%,-2%)达标) · lag=3d · 同业助攻 1家 · 换手 4.3% · V6超跌(60日回撤 -45.1%, 开≥-5%即达标) · 均额 2.73 亿",
+          "tier": "双核",
+          "post_score": 45,
+          "in_arm1": true,
+          "in_arm2": true,
+          "industry": "C33",
+          "amt_yi": 2.73
+        },
+        {
+          "code": "003040",
+          "name": "楚天龙",
+          "close": 14.72,
+          "close_cents": 1472,
+          "low": 13.99,
+          "high": 15.6,
+          "low_cents": 1399,
+          "high_cents": 1560,
+          "note": "Arm1 · 盘后 50/65 分([-5%,0%)∪[+4%,+6%]达标) · lag=5d · 同业助攻 6家 · 换手 9.9% · 均额 10.60 亿",
+          "tier": "Arm1",
+          "post_score": 50,
+          "in_arm1": true,
+          "in_arm2": false,
+          "industry": "C39",
+          "amt_yi": 10.6
+        }
+      ],
       "missing": []
     },
     "g3": {
       "key": "g3",
       "name": "G3 单独运行",
-      "weight": "7.7%（半仓降波）",
+      "weight": "12.5%（半仓降波）",
       "status": "有候选",
       "enabled": true,
       "reason": "独立反包龙头，A 池优先不降 B，单票建议控仓 ≤8% 总资金",
       "gap": "正常交易且开盘不封涨跌停",
       "rank": "A 池优先不降 B，同池按前 20 日均额降序",
-      "limit": "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖，涨停顺延最多 5 次）",
+      "limit": "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖涨停顺延 ≤5 次；T+1 较开盘浮亏 ≥7% 次日开盘止损）",
       "candidates": [
         {
           "code": "603232",
@@ -194,401 +151,10 @@
       ],
       "missing": []
     },
-    "v3": {
-      "key": "v3",
-      "name": "V3-Next+",
-      "weight": "15.5%",
-      "status": "有候选",
-      "enabled": true,
-      "reason": "沪深300 3985.80，MA20 为 3971.92",
-      "gap": "−2% 至 −0.5%（不含上界）",
-      "rank": "VWAP 乖离升序，保留前 10 名",
-      "limit": "每日最多 2 只（5 仓；T+2 收盘卖，涨停顺延最多 3 次）",
-      "candidates": [
-        {
-          "code": "601766",
-          "name": "中国中车",
-          "close": 7.03,
-          "close_cents": 703,
-          "low": 6.89,
-          "high": 6.99,
-          "low_cents": 689,
-          "high_cents": 699,
-          "note": "VWAP 乖离 -0.29% · 振幅 1.71% · 均额 8.44 亿"
-        },
-        {
-          "code": "600320",
-          "name": "振华重工",
-          "close": 5.58,
-          "close_cents": 558,
-          "low": 5.47,
-          "high": 5.55,
-          "low_cents": 547,
-          "high_cents": 555,
-          "note": "VWAP 乖离 -0.22% · 振幅 2.72% · 均额 2.67 亿"
-        },
-        {
-          "code": "601225",
-          "name": "陕西煤业",
-          "close": 30.06,
-          "close_cents": 3006,
-          "low": 29.46,
-          "high": 29.9,
-          "low_cents": 2946,
-          "high_cents": 2990,
-          "note": "VWAP 乖离 -0.21% · 振幅 1.93% · 均额 8.72 亿"
-        },
-        {
-          "code": "601668",
-          "name": "中国建筑",
-          "close": 4.92,
-          "close_cents": 492,
-          "low": 4.83,
-          "high": 4.89,
-          "low_cents": 483,
-          "high_cents": 489,
-          "note": "VWAP 乖离 -0.14% · 振幅 1.02% · 均额 10.28 亿"
-        },
-        {
-          "code": "000729",
-          "name": "燕京啤酒",
-          "close": 13.64,
-          "close_cents": 1364,
-          "low": 13.37,
-          "high": 13.57,
-          "low_cents": 1337,
-          "high_cents": 1357,
-          "note": "VWAP 乖离 -0.14% · 振幅 4.04% · 均额 3.36 亿"
-        },
-        {
-          "code": "603138",
-          "name": "海量数据",
-          "close": 17.41,
-          "close_cents": 1741,
-          "low": 17.07,
-          "high": 17.32,
-          "low_cents": 1707,
-          "high_cents": 1732,
-          "note": "VWAP 乖离 -0.00% · 振幅 0.00% · 均额 2.72 亿"
-        },
-        {
-          "code": "002987",
-          "name": "京北方",
-          "close": 13.99,
-          "close_cents": 1399,
-          "low": 13.72,
-          "high": 13.92,
-          "low_cents": 1372,
-          "high_cents": 1392,
-          "note": "VWAP 乖离 +0.00% · 振幅 0.00% · 均额 4.84 亿"
-        },
-        {
-          "code": "002912",
-          "name": "中新赛克",
-          "close": 31.28,
-          "close_cents": 3128,
-          "low": 30.66,
-          "high": 31.12,
-          "low_cents": 3066,
-          "high_cents": 3112,
-          "note": "VWAP 乖离 +0.00% · 振幅 0.00% · 均额 2.08 亿"
-        },
-        {
-          "code": "600741",
-          "name": "华域汽车",
-          "close": 17.23,
-          "close_cents": 1723,
-          "low": 16.89,
-          "high": 17.14,
-          "low_cents": 1689,
-          "high_cents": 1714,
-          "note": "VWAP 乖离 +0.02% · 振幅 1.52% · 均额 3.29 亿"
-        },
-        {
-          "code": "600598",
-          "name": "北大荒",
-          "close": 14.9,
-          "close_cents": 1490,
-          "low": 14.61,
-          "high": 14.82,
-          "low_cents": 1461,
-          "high_cents": 1482,
-          "note": "VWAP 乖离 +0.04% · 振幅 3.33% · 均额 2.22 亿"
-        }
-      ],
-      "missing": []
-    },
-    "core": {
-      "key": "core",
-      "name": "Core-Rebound",
-      "weight": "15.5%",
-      "status": "有候选",
-      "enabled": true,
-      "reason": "前 20 日均额 ≥5 亿，换手 <20%",
-      "gap": "−5% 至 +6%",
-      "rank": "前 20 日均额降序",
-      "limit": "每日最多 2 只（6 仓；T+2 收盘卖，涨停顺延最多 5 次）",
-      "candidates": [
-        {
-          "code": "003040",
-          "name": "楚天龙",
-          "close": 14.72,
-          "close_cents": 1472,
-          "low": 13.99,
-          "high": 15.6,
-          "low_cents": 1399,
-          "high_cents": 1560,
-          "note": "均额 10.60 亿 · 换手 9.86%"
-        }
-      ],
-      "missing": []
-    },
-    "fb": {
-      "key": "fb",
-      "name": "FB-Next",
-      "weight": "15.5%",
-      "status": "有候选",
-      "enabled": true,
-      "reason": "中证1000 6007.67，MA20 为 6082.99",
-      "gap": "C2 −3% 至 +3%，C1 −5% 至 −2%",
-      "rank": "严格首板，C2 优先，同档按开盘缺口升序",
-      "limit": "按空余仓位，最多 6 仓（T+2 收盘卖，涨停顺延最多 5 次）",
-      "candidates": [
-        {
-          "code": "603052",
-          "name": "可川科技",
-          "close": 31.46,
-          "close_cents": 3146,
-          "low": 29.89,
-          "high": 30.83,
-          "low_cents": 2989,
-          "high_cents": 3083,
-          "note": "C1 · 严格首板 · 60 日位置比 0.825 · 换手 2.49% · 乖离 +2.52%",
-          "tier": "C1"
-        },
-        {
-          "code": "603063",
-          "name": "禾望电气",
-          "close": 17.89,
-          "close_cents": 1789,
-          "low": 17.0,
-          "high": 17.53,
-          "low_cents": 1700,
-          "high_cents": 1753,
-          "note": "C1 · 严格首板 · 60 日位置比 0.833 · 换手 4.25% · 乖离 +1.63%",
-          "tier": "C1"
-        },
-        {
-          "code": "600857",
-          "name": "宁波中百",
-          "close": 12.24,
-          "close_cents": 1224,
-          "low": 11.63,
-          "high": 11.99,
-          "low_cents": 1163,
-          "high_cents": 1199,
-          "note": "C1 · 严格首板 · 60 日位置比 0.841 · 换手 4.08% · 乖离 +2.07%",
-          "tier": "C1"
-        },
-        {
-          "code": "000547",
-          "name": "航天发展",
-          "close": 10.66,
-          "close_cents": 1066,
-          "low": 10.13,
-          "high": 10.44,
-          "low_cents": 1013,
-          "high_cents": 1044,
-          "note": "C1 · 严格首板 · 60 日位置比 0.857 · 换手 6.41% · 乖离 +1.74%",
-          "tier": "C1"
-        },
-        {
-          "code": "000017",
-          "name": "深中华A",
-          "close": 5.37,
-          "close_cents": 537,
-          "low": 5.11,
-          "high": 5.26,
-          "low_cents": 511,
-          "high_cents": 526,
-          "note": "C1 · 严格首板 · 60 日位置比 0.863 · 换手 6.53% · 乖离 +2.33%",
-          "tier": "C1"
-        },
-        {
-          "code": "603912",
-          "name": "佳力图",
-          "close": 6.2,
-          "close_cents": 620,
-          "low": 5.89,
-          "high": 6.07,
-          "low_cents": 589,
-          "high_cents": 607,
-          "note": "C1 · 严格首板 · 60 日位置比 0.867 · 换手 3.06% · 乖离 +2.72%",
-          "tier": "C1"
-        },
-        {
-          "code": "603859",
-          "name": "能科科技",
-          "close": 34.17,
-          "close_cents": 3417,
-          "low": 32.47,
-          "high": 33.48,
-          "low_cents": 3247,
-          "high_cents": 3348,
-          "note": "C1 · 严格首板 · 60 日位置比 0.876 · 换手 4.23% · 乖离 +2.96%",
-          "tier": "C1"
-        },
-        {
-          "code": "002178",
-          "name": "延华智能",
-          "close": 4.27,
-          "close_cents": 427,
-          "low": 4.06,
-          "high": 4.18,
-          "low_cents": 406,
-          "high_cents": 418,
-          "note": "C1 · 严格首板 · 60 日位置比 0.879 · 换手 5.15% · 乖离 +2.19%",
-          "tier": "C1"
-        },
-        {
-          "code": "605133",
-          "name": "嵘泰股份",
-          "close": 25.01,
-          "close_cents": 2501,
-          "low": 23.76,
-          "high": 24.5,
-          "low_cents": 2376,
-          "high_cents": 2450,
-          "note": "C1 · 严格首板 · 60 日位置比 0.894 · 换手 4.18% · 乖离 +2.57%",
-          "tier": "C1"
-        },
-        {
-          "code": "001208",
-          "name": "华菱线缆",
-          "close": 11.77,
-          "close_cents": 1177,
-          "low": 11.19,
-          "high": 11.53,
-          "low_cents": 1119,
-          "high_cents": 1153,
-          "note": "C1 · 严格首板 · 60 日位置比 0.894 · 换手 7.38% · 乖离 +1.77%",
-          "tier": "C1"
-        },
-        {
-          "code": "002827",
-          "name": "高争民爆",
-          "close": 51.01,
-          "close_cents": 5101,
-          "low": 48.46,
-          "high": 49.98,
-          "low_cents": 4846,
-          "high_cents": 4998,
-          "note": "C1 · 严格首板 · 60 日位置比 0.914 · 换手 3.12% · 乖离 +2.39%",
-          "tier": "C1"
-        },
-        {
-          "code": "000737",
-          "name": "北方铜业",
-          "close": 10.05,
-          "close_cents": 1005,
-          "low": 9.55,
-          "high": 9.84,
-          "low_cents": 955,
-          "high_cents": 984,
-          "note": "C1 · 严格首板 · 60 日位置比 0.934 · 换手 5.68% · 乖离 +2.32%",
-          "tier": "C1"
-        },
-        {
-          "code": "603979",
-          "name": "金诚信",
-          "close": 49.91,
-          "close_cents": 4991,
-          "low": 47.42,
-          "high": 48.91,
-          "low_cents": 4742,
-          "high_cents": 4891,
-          "note": "C1 · 严格首板 · 60 日位置比 0.936 · 换手 1.22% · 乖离 +2.83%",
-          "tier": "C1"
-        },
-        {
-          "code": "603956",
-          "name": "威派格",
-          "close": 7.32,
-          "close_cents": 732,
-          "low": 6.96,
-          "high": 7.17,
-          "low_cents": 696,
-          "high_cents": 717,
-          "note": "C1 · 严格首板 · 60 日位置比 0.938 · 换手 5.57% · 乖离 +3.07%",
-          "tier": "C1"
-        },
-        {
-          "code": "605398",
-          "name": "新炬网络",
-          "close": 22.99,
-          "close_cents": 2299,
-          "low": 21.85,
-          "high": 22.53,
-          "low_cents": 2185,
-          "high_cents": 2253,
-          "note": "C1 · 严格首板 · 60 日位置比 0.944 · 换手 4.91% · 乖离 +4.27%",
-          "tier": "C1"
-        },
-        {
-          "code": "603993",
-          "name": "洛阳钼业",
-          "close": 13.38,
-          "close_cents": 1338,
-          "low": 12.72,
-          "high": 13.11,
-          "low_cents": 1272,
-          "high_cents": 1311,
-          "note": "C1 · 严格首板 · 60 日位置比 0.962 · 换手 2.32% · 乖离 +2.19%",
-          "tier": "C1"
-        },
-        {
-          "code": "601168",
-          "name": "西部矿业",
-          "close": 28.18,
-          "close_cents": 2818,
-          "low": 26.78,
-          "high": 27.61,
-          "low_cents": 2678,
-          "high_cents": 2761,
-          "note": "C1 · 严格首板 · 60 日位置比 0.983 · 换手 3.51% · 乖离 +2.46%",
-          "tier": "C1"
-        },
-        {
-          "code": "603039",
-          "name": "泛微网络",
-          "close": 35.97,
-          "close_cents": 3597,
-          "low": 34.18,
-          "high": 35.25,
-          "low_cents": 3418,
-          "high_cents": 3525,
-          "note": "C1 · 严格首板 · 60 日位置比 0.990 · 换手 6.64% · 乖离 +2.95%",
-          "tier": "C1"
-        },
-        {
-          "code": "000408",
-          "name": "藏格矿业",
-          "close": 70.2,
-          "close_cents": 7020,
-          "low": 66.69,
-          "high": 68.79,
-          "low_cents": 6669,
-          "high_cents": 6879,
-          "note": "C1 · 严格首板 · 60 日位置比 1.000 · 换手 1.58% · 乖离 +2.80%",
-          "tier": "C1"
-        }
-      ],
-      "missing": []
-    },
     "b2": {
       "key": "b2",
       "name": "23-B2+",
-      "weight": "15.5%",
+      "weight": "25.0%",
       "status": "有候选",
       "enabled": true,
       "reason": "复权首板 N1 去秒板（均价涨 <8.5%），60 日位 <20%，量比 1.2–3，只取 Top1",
@@ -610,10 +176,23 @@
       ],
       "missing": []
     },
+    "rl": {
+      "key": "rl",
+      "name": "RL-Dragon+",
+      "weight": "15.0%",
+      "status": "门控关闭",
+      "enabled": false,
+      "reason": "最高 3 板，近 3 日最高 4 板，跌停 16 家，连板晋级率 42.9%",
+      "gap": "−3% 至 +7%",
+      "rank": "只核对最高板 5 日均换手最低 1 只，不递补",
+      "limit": "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+      "candidates": [],
+      "missing": []
+    },
     "fore": {
       "key": "fore",
       "name": "FORE-CM2",
-      "weight": "15.0%",
+      "weight": "22.5%",
       "status": "有候选",
       "enabled": true,
       "reason": "触板 80 封板 61 炸板率 23.75%（昨 33.33%），≥3 元护栏",
@@ -880,7 +459,12 @@
         "sealed": 61,
         "failed": 19,
         "rate": 23.75,
-        "prev_rate": 33.33
+        "prev_rate": 33.33,
+        "hs300_close": 3985.8,
+        "hs300_ma20": 3971.92,
+        "zz1000_close": 6007.67,
+        "zz1000_ma20": 6082.99,
+        "deep_mkt_v6": false
       },
       "sealed_universe": {
         "600131": {
