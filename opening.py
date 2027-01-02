@@ -1,4 +1,4 @@
-"""09:31 unified opening auction verifier across all 7 orthogonal engines."""
+"""09:31 unified opening auction verifier across the 5 active orthogonal engines."""
 from __future__ import annotations
 
 import datetime as dt
@@ -21,8 +21,21 @@ def _valid_quote(q: dict | None, ref_close_cents: int) -> bool:
     return True
 
 
+def _rebound_v2_gap_score(gap_pct: float) -> int:
+    """Dumbbell 09:25 auction score (0-20) for Rebound-S+ v2 Arm 1."""
+    if -5.0 <= gap_pct < -2.0:
+        return 20
+    if -2.0 <= gap_pct < 0.0:
+        return 15
+    if 4.0 <= gap_pct <= 6.0:
+        return 15
+    if 2.0 <= gap_pct < 4.0:
+        return 10
+    return 0
+
+
 def evaluate_open(plan: dict, quotes: dict[str, dict]) -> dict:
-    """Evaluate every candidate in all 7 engines against verified 09:25+ opening quotes."""
+    """Evaluate every candidate in the 5 active engines against verified 09:25+ opening quotes."""
     fore_univ = plan["strategies"]["fore"].get("sealed_universe", {})
 
     def peer_gap(code: str) -> float | None:
@@ -67,6 +80,18 @@ def evaluate_open(plan: dict, quotes: dict[str, dict]) -> dict:
                 st = "区间外"
             elif key == "fore" and x.get("sub_module") == "M2" and not peers_positive(x.get("industry_peers", [])):
                 st = "同业封板股开盘中位数 ≤0"
+            elif key == "rebound_v2":
+                g_sc = _rebound_v2_gap_score(gap_pct) if gap_pct is not None else 0
+                tot_sc = int(x.get("post_score", 0)) + g_sc
+                arm1_ok = bool(x.get("in_arm1")) and (-5.0 <= gap_pct <= 6.0) and (tot_sc >= 65)
+                arm2_ok = bool(x.get("in_arm2")) and (gap_pct >= -5.0)
+                if arm1_ok or arm2_ok:
+                    st = "合格"
+                    eligible.append((idx_c, dict(x, total_score=(tot_sc if arm1_ok else 65)), op, gap_pct))
+                elif bool(x.get("in_arm1")) and (0.0 <= gap_pct < 2.0):
+                    st = f"平开谷淘汰({tot_sc}<65)"
+                else:
+                    st = f"未达65分({tot_sc})"
             else:
                 st = "合格"
                 eligible.append((idx_c, x, op, gap_pct))
@@ -80,11 +105,7 @@ def evaluate_open(plan: dict, quotes: dict[str, dict]) -> dict:
             ))
 
         # Apply engine-specific ranking & slot cap
-        if key == "fb":
-            # C2 ahead of C1, then open gap ascending
-            eligible.sort(key=lambda t: (0 if t[1].get("tier") == "C2" else 1, t[3], t[1]["code"]))
-            cap = 6
-        elif key == "fore":
+        if key == "fore":
             # C ahead of M2; if any C triggers, only C
             c_only = [t for t in eligible if t[1].get("sub_module") == "C"]
             if c_only:
@@ -93,6 +114,19 @@ def evaluate_open(plan: dict, quotes: dict[str, dict]) -> dict:
                 eligible = c_only
             else:
                 eligible.sort(key=lambda t: (-int(t[1].get("amount", 0)), t[1]["code"]))
+            cap = 2
+        elif key == "rebound_v2":
+            eligible.sort(key=lambda t: (-int(t[1].get("total_score", 0)), -float(t[1].get("amt_yi", 0.0)), t[1]["code"]))
+            deduped = []
+            seen_ind: set[str] = set()
+            for item in eligible:
+                ic = str(item[1].get("industry", "UNK"))
+                if ic != "UNK" and ic in seen_ind:
+                    continue
+                deduped.append(item)
+                if ic != "UNK":
+                    seen_ind.add(ic)
+            eligible = deduped
             cap = 2
         elif key in ("rl", "g3", "b2"):
             cap = 1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ORTHO: Seven orthogonal A-share daily engines (post-close scanner + 09:31 open verifier)."""
+"""ORTHO-v2: Five orthogonal A-share daily engines (post-close scanner + 09:31 open verifier)."""
 from __future__ import annotations
 
 import argparse
@@ -65,7 +65,7 @@ def main() -> int:
         latest_d = report.read_json(latest_path).get("date", "")
         if latest_d < day or (latest_d == day and (not report.intact(latest_path, day) or report.read_json(latest_path) != report.read_json(args.out / f"{day}.json"))):
             report.save_plan(report.read_json(args.out / f"{day}.json"), args.out)
-        print(f"{day} 七引擎盘后预选已完整，跳过重复扫描。", flush=True)
+        print(f"{day} 五引擎盘后预选已完整，跳过重复扫描。", flush=True)
         return 0
 
     active, nxt = feed.calendar(day)

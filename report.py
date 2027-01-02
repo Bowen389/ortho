@@ -45,10 +45,11 @@ def render_plan(plan: dict) -> str:
     day = plan["date"]
     target = plan["next_session"] or "下一交易日（交易所日期待确认）"
     active = sum(bool(g["candidates"]) and not g["missing"] for g in plan["strategies"].values())
+    total_eng = len(plan["strategies"])
     md = [
-        f"# ORTHO 七引擎正交盘后预选 · {day}",
+        f"# ORTHO-v2 五引擎正交盘后预选 · {day}",
         "",
-        f"供 **{target}** 09:31 核对开盘。已确认 **{active} / 7** 个引擎有候选，共 **{plan['distinct']}** 只不同股票，**{len(plan['overlaps'])}** 只跨引擎重合。",
+        f"供 **{target}** 09:31 核对开盘。已确认 **{active} / {total_eng}** 个引擎有候选，共 **{plan['distinct']}** 只不同股票，**{len(plan['overlaps'])}** 只跨引擎重合。",
         "",
     ]
     if plan["pending"]:
@@ -91,7 +92,7 @@ def render_plan(plan: dict) -> str:
         md.append("")
 
     if not active:
-        md.extend(["本次已核验的 7 个引擎均无入选股票。" if not plan["pending"] else "本次暂无可确认的入选股票。", ""])
+        md.extend([f"本次已核验的 {total_eng} 个引擎均无入选股票。" if not plan["pending"] else "本次暂无可确认的入选股票。", ""])
 
     md += [
         "## 门控与核验摘要",
@@ -118,7 +119,7 @@ def render_plan(plan: dict) -> str:
 def render_open(res: dict) -> str:
     day = res["date"]
     md = [
-        f"# ORTHO 七引擎 09:31 开盘核对 · {day}",
+        f"# ORTHO-v2 五引擎 09:31 开盘核对 · {day}",
         "",
         f"对应盘后预选 **{res['signal_date']}** · 核对时间 `{res['checked']}` · 共 **{res['triggered_engines']}** 个引擎触发，涉及 **{res['distinct_triggers']}** 只不同股票。",
         "",

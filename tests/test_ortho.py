@@ -1,4 +1,4 @@
-"""Unit tests for ORTHO seven orthogonal engines, opening verifier, and report persistence."""
+"""Unit tests for ORTHO-v2 five orthogonal engines, opening verifier, and report persistence."""
 from __future__ import annotations
 
 import datetime as dt
@@ -22,18 +22,55 @@ def _empty_plan(day: str, nxt: str | None = "2026-12-22") -> dict:
 
 class TestOrtho(unittest.TestCase):
     def test_exact_tick_price_bands(self):
+        self.assertEqual(set(engines.SPECS.keys()), {"rebound_v2", "g3", "b2", "rl", "fore"})
         self.assertEqual(engines.price_band("rl", 10.00), (970, 1070))
         self.assertEqual(engines.price_band("g3", 5.57), (502, 612))
-        self.assertEqual(engines.price_band("v3", 10.00), (980, 994))
-        self.assertEqual(engines.price_band("v3", 10.01), (981, 995))
-        self.assertEqual(engines.price_band("core", 10.00), (950, 1060))
-        self.assertEqual(engines.price_band("fb", 10.00, "C1"), (950, 980))
-        self.assertEqual(engines.price_band("fb", 10.00, "C2"), (970, 1030))
         self.assertEqual(engines.price_band("b2", 5.70), (542, 581))
         self.assertEqual(engines.price_band("b2", 10.00), (950, 1020))
         self.assertEqual(engines.price_band("fore", 10.00, "C"), (950, 969))
         self.assertEqual(engines.price_band("fore", 10.00, "C_exp"), (950, 979))
         self.assertEqual(engines.price_band("fore", 10.00, "M2"), (980, 990))
+        self.assertEqual(engines.price_band("rebound_v2", 10.00, "Arm1"), (950, 1060))
+        self.assertEqual(engines.price_band("rebound_v2", 10.00, "V6"), (950, 1099))
+
+    def test_open_verifier_rebound_v2_dumbbell_and_industry_dedup(self):
+        plan = _empty_plan("2026-12-21", "2026-12-22")
+        # Stock A: Arm1 post_score=50 -> [-5%,-2%) gets +20 => 70 (>=65 PASS); [0%,+2%) gets +0 => 50 (FAIL flat-open valley!)
+        a = engines.candidate(
+            "rebound_v2", "600001", "甲", 10.00, "Arm1",
+            tier="Arm1", post_score=50, in_arm1=True, in_arm2=False, industry="C39", amt_yi=12.0,
+        )
+        # Stock B: Same industry C39, lower score -> deduped out!
+        b = engines.candidate(
+            "rebound_v2", "600002", "乙", 10.00, "Arm1",
+            tier="Arm1", post_score=45, in_arm1=True, in_arm2=False, industry="C39", amt_yi=8.0,
+        )
+        # Stock C: Arm2 V6 oversold, different industry -> open +1% passes via V6 even though in [0,+2%)!
+        c = engines.candidate(
+            "rebound_v2", "600003", "丙", 10.00, "V6",
+            tier="V6", post_score=0, in_arm1=False, in_arm2=True, industry="C38", amt_yi=4.0,
+        )
+        plan["strategies"]["rebound_v2"] = engines.group("rebound_v2", True, "ok", [a, b, c])
+
+        # Scenario 1: A opens -3% (70pt PASS), B opens -3% (65pt same ind C39 DEDUP), C opens +1% (V6 PASS)
+        q1 = {
+            "600001": dict(name="甲", pc=1000, open=970, cup=1100, cdn=900),
+            "600002": dict(name="乙", pc=1000, open=970, cup=1100, cdn=900),
+            "600003": dict(name="丙", pc=1000, open=1010, cup=1100, cdn=900),
+        }
+        r1 = opening.evaluate_open(plan, q1)
+        self.assertEqual([x["code"] for x in r1["strategies"]["rebound_v2"]["triggered"]], ["600001", "600003"])
+
+        # Scenario 2: A opens +1% (flat-open valley => 50 < 65 REJECTED!), B opens -3% (65 PASS), C opens -6% (V6 nuclear open REJECTED)
+        q2 = {
+            "600001": dict(name="甲", pc=1000, open=1010, cup=1100, cdn=900),
+            "600002": dict(name="乙", pc=1000, open=970, cup=1100, cdn=900),
+            "600003": dict(name="丙", pc=1000, open=940, cup=1100, cdn=900),
+        }
+        r2 = opening.evaluate_open(plan, q2)
+        self.assertEqual([x["code"] for x in r2["strategies"]["rebound_v2"]["triggered"]], ["600002"])
+        st_a = next(row["status"] for row in r2["strategies"]["rebound_v2"]["rows"] if row["code"] == "600001")
+        self.assertIn("平开谷", st_a)
 
     def test_schedule_and_calendar(self):
         f = lambda h: dt.datetime(2026, 12, 19, h, tzinfo=feed.CN)
@@ -47,16 +84,16 @@ class TestOrtho(unittest.TestCase):
     def test_overlaps_and_pending_exclusion(self):
         plan = _empty_plan("2026-12-21")
         row_g3 = engines.candidate("g3", "002212", "天融信", 7.55, "A池")
-        row_core = engines.candidate("core", "002212", "天融信", 7.55, "均额")
-        row_fb = engines.candidate("fb", "600030", "样本", 10.00, "C2", tier="C2")
+        row_rb2 = engines.candidate("rebound_v2", "002212", "天融信", 7.55, "Arm1", tier="Arm1")
+        row_rl = engines.candidate("rl", "600030", "样本", 10.00, "3连板")
         groups = plan["strategies"]
         groups["g3"] = engines.group("g3", True, "ok", [row_g3])
-        groups["core"] = engines.group("core", True, "ok", [row_core])
-        groups["fb"] = engines.group("fb", True, "ok", [row_fb], missing=["600030"])
+        groups["rebound_v2"] = engines.group("rebound_v2", True, "ok", [row_rb2])
+        groups["rl"] = engines.group("rl", True, "ok", [row_rl], missing=["600030"])
         p = report.make_plan("2026-12-21", "2026-12-22", groups)
         self.assertFalse(p["complete"])
         self.assertEqual(p["distinct"], 1)
-        self.assertEqual(p["overlaps"]["002212"]["engines"], ["G3 单独运行", "Core-Rebound"])
+        self.assertEqual(p["overlaps"]["002212"]["engines"], ["Rebound-S+ v2", "G3 单独运行"])
 
     def test_open_verifier_fore_c_priority_and_m2_peers(self):
         plan = _empty_plan("2026-12-21", "2026-12-22")
@@ -96,21 +133,6 @@ class TestOrtho(unittest.TestCase):
         q3["600011"] = dict(name="伴2", pc=1000, open=995, cup=1100, cdn=900)
         r3 = opening.evaluate_open(plan, q3)
         self.assertEqual(r3["strategies"]["fore"]["triggered"], [])
-
-    def test_open_verifier_fb_c2_priority_and_gap_sort(self):
-        plan = _empty_plan("2026-12-21", "2026-12-22")
-        fb1 = engines.candidate("fb", "600001", "甲", 10.00, "C1", tier="C1")
-        fb2 = engines.candidate("fb", "600002", "乙", 10.00, "C2", tier="C2")
-        fb3 = engines.candidate("fb", "600003", "丙", 10.00, "C2", tier="C2")
-        plan["strategies"]["fb"] = engines.group("fb", True, "ok", [fb1, fb2, fb3])
-        q = {
-            "600001": dict(name="甲", pc=1000, open=960, cup=1100, cdn=900),   # C1 -4%
-            "600002": dict(name="乙", pc=1000, open=1010, cup=1100, cdn=900),  # C2 +1%
-            "600003": dict(name="丙", pc=1000, open=980, cup=1100, cdn=900),   # C2 -2%
-        }
-        r = opening.evaluate_open(plan, q)
-        # C2 sorted by gap asc (600003 before 600002), then C1 (600001)
-        self.assertEqual([x["code"] for x in r["strategies"]["fb"]["triggered"]], ["600003", "600002", "600001"])
 
     def test_open_quote_staleness_rejected(self):
         fields = [""] * 52

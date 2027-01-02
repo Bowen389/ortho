@@ -1,4 +1,15 @@
-"""Seven orthogonal A-share daily engines (FIRE-Opt 6 + FORE-CM2). Zero lookahead."""
+"""Five orthogonal A-share daily engines (APEX-slimmed ORTHO-v2). Zero lookahead.
+
+Active 5 engines:
+  1. Rebound-S+ v2 (25.0%): 4+1 pillar >=65/85 + 09:25 dumbbell U ceshi/V6 dual-arm oversold
+  2. G3 单独运行    (12.5%): half-weight independent rebound dragon
+  3. 23-B2+        (25.0%): adjusted first-board N1 Top-1
+  4. RL-Dragon+    (15.0%): highest-board low-5d-turnover relay dragon
+  5. FORE-CM2      (22.5%): low-broken-board-rate C + M2 + macro regime metadata
+
+Retired engines (Core-Rebound, V3-Next+, FB-Next) are archived in `archive/legacy_engines.py`
+and Git tag `archive-pre-apex-20270102`.
+"""
 from __future__ import annotations
 
 import numpy as np
@@ -10,51 +21,37 @@ MIN_CLOSE_FORE = 3.00  # Guardrail against penny / delisting-risk stocks (< 3.00
 
 # Engine specs: (display_name, sleeve_weight, gap_desc, rank_desc, exit_limit_desc)
 SPECS = {
-    "rl": (
-        "RL-Dragon+",
-        "15.5%",
-        "−3% 至 +7%",
-        "只核对最高板 5 日均换手最低 1 只，不递补",
-        "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+    "rebound_v2": (
+        "Rebound-S+ v2",
+        "25.0%",
+        "核1 哑铃[-5%,0%)∪[+2%,+6%]避开[0%,+2%)；核2 V6 ≥−5%",
+        "总分降序（核1 ≥65/85 或核2 V6 双臂超跌），同业最多 1 只",
+        "每日最多 2 只（4 仓；T+2 收盘卖涨停顺延 ≤5 次；T+1 较开盘浮亏 ≥5% 则 T+2 开盘止损）",
     ),
     "g3": (
         "G3 单独运行",
-        "7.7%（半仓降波）",
+        "12.5%（半仓降波）",
         "正常交易且开盘不封涨跌停",
         "A 池优先不降 B，同池按前 20 日均额降序",
-        "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖，涨停顺延最多 5 次）",
-    ),
-    "v3": (
-        "V3-Next+",
-        "15.5%",
-        "−2% 至 −0.5%（不含上界）",
-        "VWAP 乖离升序，保留前 10 名",
-        "每日最多 2 只（5 仓；T+2 收盘卖，涨停顺延最多 3 次）",
-    ),
-    "core": (
-        "Core-Rebound",
-        "15.5%",
-        "−5% 至 +6%",
-        "前 20 日均额降序",
-        "每日最多 2 只（6 仓；T+2 收盘卖，涨停顺延最多 5 次）",
-    ),
-    "fb": (
-        "FB-Next",
-        "15.5%",
-        "C2 −3% 至 +3%，C1 −5% 至 −2%",
-        "严格首板，C2 优先，同档按开盘缺口升序",
-        "按空余仓位，最多 6 仓（T+2 收盘卖，涨停顺延最多 5 次）",
+        "最多在持 1 只（单票控总资金 ≤8%；T+2 收盘卖涨停顺延 ≤5 次；T+1 较开盘浮亏 ≥7% 次日开盘止损）",
     ),
     "b2": (
         "23-B2+",
-        "15.5%",
+        "25.0%",
         "−5% 至 +2%",
         "复权首板 N1 去秒板，按 B2 分降序只取 Top1",
         "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
     ),
+    "rl": (
+        "RL-Dragon+",
+        "15.0%",
+        "−3% 至 +7%",
+        "只核对最高板 5 日均换手最低 1 只，不递补",
+        "每日最多 1 只（2 仓；T+2 收盘卖，涨停顺延最多 4 次）",
+    ),
     "fore": (
         "FORE-CM2",
-        "15.0%",
+        "22.5%",
         "C −5% 至 −3%(扩−2%)；M2 −2% 至 −1%",
         "C 优先于 M2，同档按成交额降序（M2 需同业同伴中位数 >0）",
         "每日最多 2 只（T+2 收盘卖，涨停顺延最多 3 次；已剔除 W2）",
@@ -64,10 +61,8 @@ SPECS = {
 # Gap bounds in basis points: (low_bp, high_bp, high_exclusive)
 BANDS = {
     "rl": (-300, 700, False),
-    "v3": (-200, -50, True),
-    "core": (-500, 600, False),
-    "C1": (-500, -200, False),
-    "C2": (-300, 300, False),
+    "rebound_v2": (-500, 600, False),
+    "rebound_v2_v6": (-500, 990, False),
     "b2": (-500, 200, False),
     "C": (-500, -300, True),
     "C_exp": (-500, -200, True),
@@ -90,7 +85,15 @@ def price_band(engine: str, close: float, tier: str | None = None) -> tuple[int,
     up = upper_cents(cents)
     if engine == "g3":
         return down + 1, up - 1
-    key = tier if engine in ("fb", "fore") else engine
+    if engine == "rebound_v2":
+        if tier in ("V6", "双核"):
+            lo = max(down + 1, (cents * 9500 + 9999) // 10000)
+            return lo, up - 1
+        low_bp, high_bp, excl = BANDS["rebound_v2"]
+        lo = max(down + 1, (cents * (10000 + low_bp) + 9999) // 10000)
+        hi = min(up - 1, (cents * (10000 + high_bp) - int(excl)) // 10000)
+        return lo, hi
+    key = tier if engine == "fore" else engine
     low_bp, high_bp, excl = BANDS[key]
     lo = max(down + 1, (cents * (10000 + low_bp) + 9999) // 10000)
     hi = min(up - 1, (cents * (10000 + high_bp) - int(excl)) // 10000)
@@ -155,7 +158,7 @@ def frames(panel: pd.DataFrame) -> dict:
 
 
 def scan(f: dict, day: str, get_turns=feed.collect_turns, industries: dict[str, str] | None = None) -> dict:
-    """Run all 7 orthogonal post-close engines on TDX daily panel."""
+    """Run the 5 active orthogonal post-close engines on TDX daily panel."""
     idx = f["idx"].loc[:day]
     if len(idx) < 81 or idx.index[-1] != day:
         raise ValueError("当前交易日缺失，或历史少于 81 个交易日")
@@ -247,27 +250,62 @@ def scan(f: dict, day: str, get_turns=feed.collect_turns, industries: dict[str, 
     g3_tier = "A" if chosen_pts == 3 else "B"
     g3_picks = sorted([j for j in g3_js if pts_g3[j] == chosen_pts], key=lambda j: (-avg_mkt[j], code(j)))
 
-    # --- 2. V3-Next+ (Top 10 by VWAP dev) ---
-    v3_js = sel(
-        ok & (hs >= hma) & (length >= 61) & (last >= 3.0) & (vavg >= 1e8)
-        & (adj_v[-1] + 1e-12 >= adj_v[-61:-1].max(axis=0)) & (amp < 0.06) & np.isfinite(dev)
-    )
-    v3_js.sort(key=lambda j: (dev[j], code(j)))
+    # --- 2. Rebound-S+ v2 (Arm 1: 4+1 pillar >=65/85 with 09:25 dumbbell; Arm 2: ceshi/V6 dual-arm oversold) ---
+    # Mainboard equal-weight index for V6 deep-market arm
+    ret_day = np.where(clean & (pc > 0), np.clip(c / pc - 1.0, -0.11, 0.11), np.nan)
+    ew_r = np.where(np.isfinite(np.nanmean(ret_day, axis=1)), np.nanmean(ret_day, axis=1), 0.0)
+    ew_nav = np.cumprod(1.0 + ew_r)
+    ew_ma20_last = float(np.mean(ew_nav[-20:])) if T >= 20 else float(ew_nav[-1])
+    ew_ret20_last = float(ew_nav[-1] / ew_nav[-21] - 1.0) if T >= 21 else 0.0
+    deep_mkt_v6 = (ew_nav[-1] / ew_ma20_last - 1.0 < -0.05) or (ew_ret20_last < -0.10)
 
-    # --- 3. Core-Rebound ---
-    core_js = sel(
+    # Industry limit-up count today (for Arm 1 lone-wolf score)
+    zt_today_js = sel(ok & zt[-1])
+    ind_zt_counts: dict[str, int] = {}
+    for k_j in zt_today_js:
+        ic_k = ind_map.get(code(k_j))
+        if ic_k:
+            ind_zt_counts[ic_k] = ind_zt_counts.get(ic_k, 0) + 1
+
+    # Arm 1 raw pool (needs turn1 < 20% checked after batch turnover fetch)
+    arm1_raw_js = sel(
         ok & zt[-1] & (~vb_zt[-2]) & (h[-1] > l[-1]) & (length >= 60) & (last >= 3.0)
-        & (vb_zt[-11:-2].sum(axis=0) == 1) & (vb_c[-2] < vb_o[-2]) & (~vb_brk[-2])
-        & (o[-1] >= pc[-1]) & (vavg >= 5e8)
+        & (vb_zt[-11:-2].sum(axis=0) == 1) & (vb_c[-2] < vb_o[-2]) & (~vb_brk[-2]) & (vavg >= 1e8)
     )
+    arm1_meta: dict[int, dict] = {}
+    for j in arm1_raw_js:
+        # Lag of the single limit-up in vb_zt[-11:-2] (lags 2..10, where -3 is lag 2, -11 is lag 10)
+        zt_slice = vb_zt[-11:-2, j]
+        # reverse so index 0 is lag 2 (-3), index 8 is lag 10 (-11)
+        last_lag = 2 + int(np.argmax(zt_slice[::-1]))
+        amt_yi = float(vavg[j] / 1e8)
+        p_liq = 25 if amt_yi >= 10.0 else (20 if amt_yi >= 5.0 else (10 if amt_yi >= 2.5 else 0))
+        p_open = 15 if o[-1, j] >= pc[-1, j] else 0
+        p_lag = 15 if last_lag <= 4 else (10 if last_lag <= 6 else 0)
+        ic_j = ind_map.get(code(j), "")
+        ind_others = max(0, ind_zt_counts.get(ic_j, 0) - 1) if ic_j else 0
+        p_ind = 10 if ind_others == 0 else (5 if ind_others <= 2 else 0)
+        post_sc = p_liq + p_open + p_lag + p_ind  # max 65; + up to 20 dumbbell = 85
+        if post_sc >= 45:  # only keep stocks that can reach >= 65 at 09:25
+            arm1_meta[j] = dict(
+                post_score=post_sc, amt_yi=amt_yi, last_lag=last_lag,
+                ind=ic_j or "UNK", ind_others=ind_others,
+            )
 
-    # --- 4. FB-Next (Strict first-board ~vb_zt[-2]) ---
-    fb_js = sel(
-        ok & (zz < zma) & zt[-1] & (~vb_zt[-2]) & (h[-1] > l[-1]) & (o[-1] < up[-1] - 0.005)
-        & (length >= 61) & (a[-1] >= 1e8) & (dev >= 0.015) & (pos_med60 < 1.0)
+    # Arm 2: ceshi/V6 Dual-Arm Clean (A类 ∩ 深跌, excluding T-1 broken board & yizi)
+    # 60d adjusted close high drawdown
+    hi60_ac = np.nanmax(vb_ac[-60:], axis=0)
+    dd60_ac = np.where((hi60_ac > 0) & (length >= 40), vb_ac[-1] / hi60_ac - 1.0, 0.0)
+    arm2_js = sel(
+        ok & zt[-1] & (h[-1] > l[-1]) & (length >= 60) & (last >= 3.0)
+        & (valid[-21:].all(axis=0)) & (~broken[-2]) & (c[-2] < o[-2])
+        & (cnt_g3 == 1) & (avg_mkt >= 2.5e8) & (o[-1] >= pc[-1]) & engulf
+        & (deep_mkt_v6 | (dd60_ac < -0.30))
     )
+    arm2_set = set(arm2_js)
+    rb2_turn_js = list(arm1_meta.keys())
 
-    # --- 5. RL-Dragon+ ---
+    # --- 3. RL-Dragon+ ---
     seal_rl = zt & (c / pc - 1.0 >= 0.094)
     fall_rl = dt_lim & (c / pc - 1.0 <= -0.094)
     streak = np.zeros((T, N), dtype=int)
@@ -366,9 +404,9 @@ def scan(f: dict, day: str, get_turns=feed.collect_turns, industries: dict[str, 
                     industry=ind_c, industry_peers=ind_peers, need_c=need_c, need_m2=need_m2,
                 )
 
-    # --- Batch fetch turnover ONCE across RL, Core, FB, and FORE-M2 ---
+    # --- Batch fetch turnover ONCE across RL, Rebound-S+ v2, and FORE-M2 ---
     m2_turn_js = [j for j in fore_first_js if fore_meta[j]["need_m2"]]
-    need_turn = {str(keys[j]): float(last[j]) for j in set(core_js + fb_js + rl_js + m2_turn_js)}
+    need_turn = {str(keys[j]): float(last[j]) for j in set(rb2_turn_js + rl_js + m2_turn_js)}
     turns = get_turns(need_turn, day) if need_turn else {}
 
     def turn1(j: int) -> float | None:
@@ -380,7 +418,7 @@ def scan(f: dict, day: str, get_turns=feed.collect_turns, industries: dict[str, 
     def miss(js: list[int], five: bool = False) -> list[str]:
         return [code(j) for j in js if turn1(j) is None or (five and turn5(j) is None)]
 
-    # --- Assemble all 7 engine groups ---
+    # --- Assemble the 5 active engine groups ---
     out: dict[str, dict] = {}
 
     # 1. RL-Dragon+
@@ -398,32 +436,45 @@ def scan(f: dict, day: str, get_turns=feed.collect_turns, industries: dict[str, 
         [add("g3", j, f"{g3_tier} 池 · {pts_g3[j]} 分 · 前 20 日均额 {avg_mkt[j]/1e8:.2f} 亿", tier=g3_tier) for j in g3_picks],
     )
 
-    # 3. V3-Next+
-    out["v3"] = group(
-        "v3", hs >= hma, f"沪深300 {hs:.2f}，MA20 为 {hma:.2f}",
-        [add("v3", j, f"VWAP 乖离 {dev[j]:+.2%} · 振幅 {amp[j]:.2%} · 均额 {vavg[j]/1e8:.2f} 亿") for j in v3_js[:10]],
-    )
-
-    # 4. Core-Rebound
-    core_js.sort(key=lambda j: (-vavg[j], code(j)))
-    out["core"] = group(
-        "core", True, "前 20 日均额 ≥5 亿，换手 <20%",
-        [add("core", j, f"均额 {vavg[j]/1e8:.2f} 亿 · 换手 {turn1(j):.2f}%") for j in core_js if turn1(j) is not None and turn1(j) < 20.0],
-        miss(core_js),
-    )
-
-    # 5. FB-Next (Strict first-board)
-    fb_js.sort(key=lambda j: (pos_med60[j], code(j)))
-    fb_rows = []
-    for j in fb_js:
-        t1 = turn1(j)
-        if t1 is None or t1 > 10.0:
+    # 3. Rebound-S+ v2 (Arm 1 4+1 pillar + Arm 2 V6 dual-arm oversold)
+    rb2_rows = []
+    rb2_all_js = sorted(set(arm1_meta.keys()) | arm2_set)
+    for j in rb2_all_js:
+        in_a1 = False
+        m1 = arm1_meta.get(j)
+        t1 = turn1(j) if m1 is not None else None
+        if m1 is not None and t1 is not None and t1 < 20.0:
+            in_a1 = True
+        in_a2 = j in arm2_set
+        if not in_a1 and not in_a2:
             continue
-        tier = "C2" if pos_med60[j] < 0.70 else "C1"
-        fb_rows.append(add("fb", j, f"{tier} · 严格首板 · 60 日位置比 {pos_med60[j]:.3f} · 换手 {t1:.2f}% · 乖离 {dev[j]:+.2%}", tier=tier))
-    out["fb"] = group("fb", zz < zma, f"中证1000 {zz:.2f}，MA20 为 {zma:.2f}", fb_rows, miss(fb_js))
+        tier = "双核" if (in_a1 and in_a2) else ("Arm1" if in_a1 else "V6")
+        post_sc = m1["post_score"] if in_a1 else 0
+        ic_j = ind_map.get(code(j), "") or "UNK"
+        amt_yi = float(vavg[j] / 1e8) if np.isfinite(vavg[j]) else float(avg_mkt[j] / 1e8)
+        parts = [f"{tier}"]
+        if in_a1:
+            need_gap = max(0, 65 - post_sc)
+            gap_hint = "全哑铃达标(避[0,+2%))" if need_gap <= 10 else ("[-5%,0%)∪[+4%,+6%]达标" if need_gap <= 15 else "仅[-5%,-2%)达标")
+            parts.append(f"盘后 {post_sc}/65 分({gap_hint})")
+            parts.append(f"lag={m1['last_lag']}d · 同业助攻 {m1['ind_others']}家 · 换手 {t1:.1f}%")
+        if in_a2:
+            v6_why = "大盘深跌" if deep_mkt_v6 else f"60日回撤 {dd60_ac[j]:.1%}"
+            parts.append(f"V6超跌({v6_why}, 开≥-5%即达标)")
+        parts.append(f"均额 {amt_yi:.2f} 亿")
+        rb2_rows.append(add(
+            "rebound_v2", j, " · ".join(parts),
+            tier=tier, post_score=int(post_sc), in_arm1=in_a1, in_arm2=in_a2,
+            industry=ic_j, amt_yi=round(amt_yi, 2),
+        ))
+    rb2_rows.sort(key=lambda r: (0 if r["tier"] == "双核" else (1 if r["tier"] == "Arm1" else 2), -r["post_score"], -r["amt_yi"], r["code"]))
+    rb2_reason = (
+        f"核1(4+1维≥65/85+哑铃避平开谷) ∪ 核2(V6双臂超跌:{'大盘深跌开启' if deep_mkt_v6 else '仅个股回撤>30%'})，"
+        "同业限1只，T+1浮亏≥5%次日开盘止损"
+    )
+    out["rebound_v2"] = group("rebound_v2", True, rb2_reason, rb2_rows, miss(rb2_turn_js))
 
-    # 6. 23-B2+ (Top 1)
+    # 4. 23-B2+ (Top 1)
     out["b2"] = group(
         "b2", True, "复权首板 N1 去秒板（均价涨 <8.5%），60 日位 <20%，量比 1.2–3，只取 Top1",
         [
@@ -459,7 +510,13 @@ def scan(f: dict, day: str, get_turns=feed.collect_turns, industries: dict[str, 
     fore_reason = f"触板 {fm_t['touched']} 封板 {fm_t['sealed']} 炸板率 {fore_rate:.2f}%（昨 {fore_prev:.2f}%），≥3 元护栏"
     out["fore"] = group(
         "fore", fore_gate, fore_reason, fore_rows, fore_missing,
-        market=dict(touched=fm_t["touched"], sealed=fm_t["sealed"], failed=fm_t["failed"], rate=round(fore_rate, 2), prev_rate=round(fore_prev, 2)),
+        market=dict(
+            touched=fm_t["touched"], sealed=fm_t["sealed"], failed=fm_t["failed"],
+            rate=round(fore_rate, 2), prev_rate=round(fore_prev, 2),
+            hs300_close=round(hs, 2), hs300_ma20=round(hma, 2),
+            zz1000_close=round(zz, 2), zz1000_ma20=round(zma, 2),
+            deep_mkt_v6=bool(deep_mkt_v6),
+        ),
         sealed_universe=sealed_universe,
     )
 
